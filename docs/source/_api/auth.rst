@@ -1,10 +1,10 @@
-deepint.auth
+aircore.auth
 ================
 
-.. automodule:: deepint.auth
+.. automodule:: aircore.auth
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.auth.Credentials
+.. autoclass:: aircore.auth.Credentials
    :exclude-members:
    :members:

@@ -24,13 +24,13 @@ class TaskStatus(enum.Enum):
 
     @classmethod
     def from_string(cls, _str: str) -> 'TaskStatus':
-        """Builds the :obj:`deepint.core.task.TaskStatus` from a :obj:`str`.
+        """Builds the :obj:`aircore.core.task.TaskStatus` from a :obj:`str`.
 
         Args:
             _str: name of the task status.
 
         Returns:
-            the task status converted to :obj:`deepint.core.task.TaskStatus`.
+            the task status converted to :obj:`aircore.core.task.TaskStatus`.
         """
 
         return cls.unknown if _str not in [e.name for e in cls] else cls[_str]
@@ -182,15 +182,15 @@ class TaskInfo:
 class Task:
     """An AIR-Core task.
 
-    Note: This class should not be instanced directly, and it's recommended to use the :obj:`deepint.core.task.Task.build`
-    or :obj:`deepint.core.task.Task.from_url` methods.
+    Note: This class should not be instanced directly, and it's recommended to use the :obj:`aircore.core.task.Task.build`
+    or :obj:`aircore.core.task.Task.from_url` methods.
 
     Attributes:
         organization_id: the organziation where task is located.
         workspace_id: workspace where task is located.
-        info: :obj:`deepint.core.task.TaskInfo` to operate with task's information.
+        info: :obj:`aircore.core.task.TaskInfo` to operate with task's information.
         credentials: credentials to authenticate with AIR-Core API and be allowed to perform operations over the task. If
-                 not provided, the credentials are generated with the :obj:`deepint.auth.credentials.Credentials.build`.
+                 not provided, the credentials are generated with the :obj:`aircore.auth.credentials.Credentials.build`.
     """
 
     def __init__(self, organization_id: str, workspace_id: str, credentials: Credentials, info: TaskInfo) -> None:
@@ -226,7 +226,7 @@ class Task:
             workspace_id: workspace where task is located.
             task_id: task's id.
             credentials: credentials to authenticate with AIR-Core API and be allowed to perform operations over the task. If
-                 not provided, the credentials are generated with the :obj:`deepint.auth.credentials.Credentials.build`.
+                 not provided, the credentials are generated with the :obj:`aircore.auth.credentials.Credentials.build`.
 
         Returns:
             the task build with the given parameters and credentials.
@@ -260,7 +260,7 @@ class Task:
             url: the task's API or web associated URL.
             organization_id: the id of the organziation. Must be providen if the API URL is used.
             credentials: credentials to authenticate with AIR-Core API and be allowed to perform operations over the task. If
-                 not provided, the credentials are generated with the :obj:`deepint.auth.credentials.Credentials.build`.
+                 not provided, the credentials are generated with the :obj:`aircore.auth.credentials.Credentials.build`.
 
         Returns:
             the task build with the URL and credentials.
@@ -314,7 +314,7 @@ class Task:
         """Waits for the task to be finished
 
         Args:
-            raise_on_error: if set to True and the task enters in an errored status, a :obj:`deepint.error.errors.DeepintTaskError` is raised.
+            raise_on_error: if set to True and the task enters in an errored status, a :obj:`aircore.error.errors.DeepintTaskError` is raised.
                 In other case, if the task enters in an errored state, the wait for task process will stop and the error will not be raised.
             poll_interval: Number of seconds between task status checks (it consists in a query to API). If not provided the default value is 3.
         """

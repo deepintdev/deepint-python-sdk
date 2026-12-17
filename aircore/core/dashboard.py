@@ -128,15 +128,15 @@ class Dashboard:
     """"An AIR-Core Dashboard.
 
     Note: this class should not be instanced directly, and it´s recommended to use the
-    :obj:'deepint.core.dashboard.Dashboard.build()' of :obj:'deepint.core.dashboard.Dashboard.from_url()' methods
+    :obj:'aircore.core.dashboard.Dashboard.build()' of :obj:'aircore.core.dashboard.Dashboard.from_url()' methods
 
     Attributes:
         organization_id: organization where the dashboard is located
         workspace_id: workspace where the dashboard is located
-        info: :obj:'deepint.core.dashboard.DashboardInfo' to operate with dashboard's information
+        info: :obj:'aircore.core.dashboard.DashboardInfo' to operate with dashboard's information
         credentials: credentials to authenticate with AIR-Core API and be allowed to perform
                         over the source. If not provided, the credentials are generated with
-                        :obj:'deepint.auth.credentials.Credentials.build'
+                        :obj:'aircore.auth.credentials.Credentials.build'
     """
 
     def __init__(self, organization_id: str, workspace_id: str, info: DashboardInfo,
@@ -179,7 +179,7 @@ class Dashboard:
             workspace_id: workspace where the dashboard is located
             dashboard_id: dashboard's id
             credentials: credentials to authenticate with AIR-Core API and be allowed to perform operations
-            over the dashboard. If not provided, the credentials are generated with the :obj:'deepint.auth.credentials.Credentials.build'.
+            over the dashboard. If not provided, the credentials are generated with the :obj:'aircore.auth.credentials.Credentials.build'.
 
         Returns :
             The dashboard with the given parameters and credentials
@@ -225,7 +225,7 @@ class Dashboard:
             url: the dashboard's api or web associated URL
             organization_id: the id of the organziation. Must be providen if the API URL is used
             credentials: credentials to authenticate with AIR-Core API and be allowed to perform operations
-            over the source. If not provided, the credentials are generated with :obj:'deepint.auth.credentials.Credentials.build'
+            over the source. If not provided, the credentials are generated with :obj:'aircore.auth.credentials.Credentials.build'
 
         Returns:
             The dashboard with the URL and credentials
@@ -253,8 +253,8 @@ class Dashboard:
         """Updates a dashboard's information.
 
         Args:
-            name: dashboard's name. If not provided the dashboard's name the dashboard's name stored in the :obj:'deepint.core.dashboard.Dashboard.dashboard_info' attribute is taken
-            description: dashboard's description. If not provided the dashboard's name the dashboard's description stored in the :obj:'deepint.core.dashboard.Dashboard.dashboard_info' attribute is taken
+            name: dashboard's name. If not provided the dashboard's name the dashboard's name stored in the :obj:'aircore.core.dashboard.Dashboard.dashboard_info' attribute is taken
+            description: dashboard's description. If not provided the dashboard's name the dashboard's description stored in the :obj:'aircore.core.dashboard.Dashboard.dashboard_info' attribute is taken
             privacy: Determine if the dashboard is public or private
             share_opt: Option for the shared dashboard GUI
             gaID: optional Google Analytics ID

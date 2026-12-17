@@ -1,34 +1,34 @@
 Workspace
 =========
 
-.. autoclass:: deepint.core.Workspace
+.. autoclass:: aircore.core.Workspace
    :exclude-members:
    :members:
    
-.. autoclass:: deepint.core.workspace.WorkspaceSources
+.. autoclass:: aircore.core.workspace.WorkspaceSources
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.core.workspace.WorkspaceTasks
+.. autoclass:: aircore.core.workspace.WorkspaceTasks
    :exclude-members:
    :members:
    
-.. autoclass:: deepint.core.workspace.WorkspaceAlerts
+.. autoclass:: aircore.core.workspace.WorkspaceAlerts
    :exclude-members:
    :members:
    
-.. autoclass:: deepint.core.workspace.WorkspaceModels
+.. autoclass:: aircore.core.workspace.WorkspaceModels
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.core.workspace.WorkspaceInfo
+.. autoclass:: aircore.core.workspace.WorkspaceInfo
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.core.workspace.WorkspaceDashboards
+.. autoclass:: aircore.core.workspace.WorkspaceDashboards
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.core.workspace.WorkspaceVisualizations
+.. autoclass:: aircore.core.workspace.WorkspaceVisualizations
    :exclude-members:
    :members:

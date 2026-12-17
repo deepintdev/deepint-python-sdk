@@ -1,55 +1,55 @@
 Source
 ======
 
-.. autoclass:: deepint.core.Source
+.. autoclass:: aircore.core.Source
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.core.RealTimeSource
+.. autoclass:: aircore.core.RealTimeSource
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.core.ExternalSource
+.. autoclass:: aircore.core.ExternalSource
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.core.AutoUpdatedSource
+.. autoclass:: aircore.core.AutoUpdatedSource
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.core.SourceType
+.. autoclass:: aircore.core.SourceType
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.core.DerivedSourceType
+.. autoclass:: aircore.core.DerivedSourceType
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.core.SourceFeature
+.. autoclass:: aircore.core.SourceFeature
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.core.FeatureType
+.. autoclass:: aircore.core.FeatureType
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.core.source.SourceInfo
+.. autoclass:: aircore.core.source.SourceInfo
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.core.source.SourceFeatures
+.. autoclass:: aircore.core.source.SourceFeatures
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.core.source.SourceInstances
+.. autoclass:: aircore.core.source.SourceInstances
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.core.source.RealTimeSourceInstances
+.. autoclass:: aircore.core.source.RealTimeSourceInstances
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.core.source.ExternalSourceInstances
+.. autoclass:: aircore.core.source.ExternalSourceInstances
    :exclude-members:
    :members:
 

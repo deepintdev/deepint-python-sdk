@@ -124,14 +124,14 @@ class Visualization:
     """ An AIR-Core Visualization
 
     Note: this class should not be instanced directly, and it's recommended to use the
-    :obj:'deepint.core.visualization.Visualization.build()' or :obj:'deepint.core.visualization.Visualization.from_url' methods
+    :obj:'aircore.core.visualization.Visualization.build()' or :obj:'aircore.core.visualization.Visualization.from_url' methods
 
     Attributes:
         organization_id: organization where visualization is located
         workspace_id: workspace where visualization is located
-        info: :obj:'deepint.core.visualization.VisualizationInfo' to operate with visualization's information.
+        info: :obj:'aircore.core.visualization.VisualizationInfo' to operate with visualization's information.
         credentials: credentials to authenticate with AIR-Core API and be allowed to perform operation over the source.
-                        if not provided, the credentials are generated with the :obj:'deepint.auth.credentials.Credentials.build'.
+                        if not provided, the credentials are generated with the :obj:'aircore.auth.credentials.Credentials.build'.
 
     """
 
@@ -175,7 +175,7 @@ class Visualization:
             workspace_id: workspace where the visualization is located
             visualization_id: visualziation's id
             credentials: credentials to authenticate with AIR-Core API and be allowed to perform operations
-            over the visualization. If not provided, the credentials are generated with the :obj:'deepint.auth.credentials.Credentials.build'.
+            over the visualization. If not provided, the credentials are generated with the :obj:'aircore.auth.credentials.Credentials.build'.
 
 
         Returns:
@@ -206,7 +206,7 @@ class Visualization:
             url: the visualization's API or web associated URL
             organization_id: the id of the organization. Must be providen if the API URL is used.
             credentials: credentials to authenticate with AIR-Core API and be allowed to perform operations
-            over the source. If not provided, the credentials are generated with :obj:'deepint.auth.credentials.Credentials.build'
+            over the source. If not provided, the credentials are generated with :obj:'aircore.auth.credentials.Credentials.build'
 
         Returns:
             The visualization with the url and credentials
@@ -250,9 +250,9 @@ class Visualization:
         """Updates a visualization's name and description.
 
         Args:
-            name: visualization's name. If not provided the visualziation's name stored in the :obj:'deepint.core.visualization.Visualization.visualization_info'
+            name: visualization's name. If not provided the visualziation's name stored in the :obj:'aircore.core.visualization.Visualization.visualization_info'
                 attribute is taken.
-            description: visualization's description. If not provided de visualization's description stored in the :obj:'deepint.core.visualization.Visualization.visualization_info'
+            description: visualization's description. If not provided de visualization's description stored in the :obj:'aircore.core.visualization.Visualization.visualization_info'
                 attribute is taken.
             privacy: Determine if the visualization is public or private
             source: id from the source to use in the visualization

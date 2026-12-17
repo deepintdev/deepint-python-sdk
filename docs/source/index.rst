@@ -4,7 +4,7 @@ AIR-Core SDK for Python documentation
 .. image:: https://air-core.io/sites/default/files/logo2.svg
     :align: center
 
-deepint is a python package to work with `AIR-Core <https://air-core.io/>`_ (formerly Deep Intelligence) in a more easy and intuitive way, allowing the programmer to develop in a fast way the data, analisys and visualization flows.
+aircore is a Python package to work with `AIR-Core <https://air-core.io/>`_ in a more easy and intuitive way, allowing the programmer to develop in a fast way the data, analisys and visualization flows.
 The package consists in a wrapper arround `AIR-Core API <https://app.air-core.io/api/v1/documentation/>`_, with some extra facilities:
 
 .. toctree::
@@ -35,7 +35,7 @@ You can install the package in multiple ways
 
 * via Python Package Indexer (PyPI)::
 
-    $ python -m pip install deepint
+    $ python -m pip install aircore-sdk
 
 * from GitHub via PyPI::
 

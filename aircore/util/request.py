@@ -11,6 +11,7 @@ from typing import Any, Dict
 
 import requests
 
+from .._version import USER_AGENT
 from ..auth import Credentials
 from ..error import DeepintAlertsRemovedError, DeepintBaseError, DeepintHTTPError
 
@@ -58,7 +59,7 @@ def api_path(path: str) -> str:
     """Returns the path of an operation of the API in the configured version.
 
     The SDK writes its paths as ``/api/v1/...``; they are sent to ``/api/v2/...`` unless
-    :obj:`deepint.util.request.set_api_version` selected ``'v1'``. Other paths are returned as they are.
+    :obj:`aircore.util.request.set_api_version` selected ``'v1'``. Other paths are returned as they are.
     """
     if path is None:
         return path
@@ -92,7 +93,7 @@ def handle_request(credentials: Credentials = None, method: str = None, path: st
         path = api_path(path)
 
     # build request parameters
-    auth_header = {'x-auth-token': credentials.token}
+    auth_header = {'x-auth-token': credentials.token, 'User-Agent': USER_AGENT}
     if headers is None:
         header = auth_header
     else:

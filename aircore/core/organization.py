@@ -16,7 +16,7 @@ from .workspace import Workspace
 class OrganizationWorkspaces:
     """Operates over the worksapces of a concrete organization.
 
-    Note: This class should not be instanced, and only be used within an :obj:`deepint.core.organization.Organization`
+    Note: This class should not be instanced, and only be used within an :obj:`aircore.core.organization.Organization`
 
     Attributes:
         organization: the organization with which to operate with its worksapces
@@ -85,7 +85,7 @@ class OrganizationWorkspaces:
     def create_if_not_exists(self, name: str) -> Workspace:
         """Creates a workspace in current organization if not exists, else retrieves the given worksapce.
 
-        The source is created with the :obj:`deepint.core.organization.OrganizationWorkspaces.create`, so it's reccomended to
+        The source is created with the :obj:`aircore.core.organization.OrganizationWorkspaces.create`, so it's reccomended to
         read the documentation of that method to learn more about the possible artguments of creation.
         Before creation, the workspace is loaded and stored locally in the internal list of workspaces in the current instance.
 
@@ -169,7 +169,7 @@ class OrganizationWorkspaces:
             workspace_id: workspace's id to search by.
             name: workspace's name to search by.
             force_reload: if set to True, workspaces are reloaded before the search with the
-                :obj:`deepint.core.organization.OrganizationWorkspaces.load` method.
+                :obj:`aircore.core.organization.OrganizationWorkspaces.load` method.
 
         Returns:
             retrieved workspace if found, and in other case None.
@@ -212,10 +212,10 @@ class OrganizationWorkspaces:
 
         Args:
             force_reload: if set to True, workspaces are reloaded before the search with the
-                :obj:`deepint.core.organization.OrganizationWorkspaces.load` method.
+                :obj:`aircore.core.organization.OrganizationWorkspaces.load` method.
 
         Yields:
-            :obj:`deepint.core.workspace.Workspace`: The next workspace returned by deeepint.net API.
+            :obj:`aircore.core.workspace.Workspace`: The next workspace returned by deeepint.net API.
 
         Returns:
             the organization's workspaces.
@@ -234,15 +234,15 @@ class OrganizationWorkspaces:
 class Organization:
     """An AIR-Core Organization.
 
-    Note: This class should not be instanced directly, and it's recommended to use the :obj:`deepint.core.organization.Organization.build`
+    Note: This class should not be instanced directly, and it's recommended to use the :obj:`aircore.core.organization.Organization.build`
         method.
 
     Attributes:
         organization_id: the id of the organization.
-        workspaces: :obj:`deepint.core.organization.OrganizationWorkspaces` to operate with organization's workspaces.
+        workspaces: :obj:`aircore.core.organization.OrganizationWorkspaces` to operate with organization's workspaces.
         account: :obj:`dict` containing information about the providen token, like permissions and associated account details like id or name.
         credentials: credentials to authenticate with AIR-Core API and be allowed to perform operations over the task. If
-                 not provided, the credentials are generated with the :obj:`deepint.auth.credentials.Credentials.build`.
+                 not provided, the credentials are generated with the :obj:`aircore.auth.credentials.Credentials.build`.
         endpoint: objet to call a custom endpoint of AIR-Core.
     """
 
@@ -289,7 +289,7 @@ class Organization:
         Args:
             organization_id: the id of the organization.
             credentials: credentials to authenticate with AIR-Core API and be allowed to perform operations over the organization. If
-                 not provided, the credentials are generated with the :obj:`deepint.auth.credentials.Credentials.build`.
+                 not provided, the credentials are generated with the :obj:`aircore.auth.credentials.Credentials.build`.
 
         Returns:
             the organization build with the given parameters and credentials.
@@ -320,7 +320,7 @@ class Organization:
             url: the workspace's API or web associated URL.
             organization_id: the id of the organziation. Must be providen if the API URL is used.
             credentials: credentials to authenticate with AIR-Core API and be allowed to perform operations over the workspace. If
-                 not provided, the credentials are generated with the :obj:`deepint.auth.credentials.Credentials.build`.
+                 not provided, the credentials are generated with the :obj:`aircore.auth.credentials.Credentials.build`.
 
         Returns:
             the workspace build with the URL and credentials.

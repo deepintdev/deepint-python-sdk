@@ -9,7 +9,7 @@ Load organization and access information and components
 
 .. code-block:: python3
 
-    from deepint import Organization
+    from aircore import Organization
 
     org = Organization.build(organization_id="3a874c05-26d1-4b8c-894d-caf90e40078b")
 
@@ -44,7 +44,7 @@ Create workspace, source, automation and model
 
 .. code-block:: python3
 
-    from deepint import Organization, ModelType, ModelMethod
+    from aircore import Organization, ModelType, ModelMethod
 
     org = Organization.build(organization_id="3a874c05-26d1-4b8c-894d-caf90e40078b")
     workspace = org.workspaces.create(name='example', description='example')
@@ -60,7 +60,7 @@ Load elements with builder
 
 .. code-block:: python3
 
-    from deepint import Organization, Workspace, Model, Automation, Task, Source
+    from aircore import Organization, Workspace, Model, Automation, Task, Source
 
     t_id = 'f88cd9ac-8bc7-49db-ab49-b53512b6adc9'
     a_id = 'ce92588d-700a-42d6-92f9-76863b648359'
@@ -81,7 +81,7 @@ Load elements with URL
 
 .. code-block:: python3
 
-    from deepint import Organization, Workspace, Model, Automation, Task, Source
+    from aircore import Organization, Workspace, Model, Automation, Task, Source
 
 
     t_id = 'f88cd9ac-8bc7-49db-ab49-b53512b6adc9'
@@ -108,7 +108,7 @@ Create source from dataframe
 .. code-block:: python3
 
     import pandas as pd
-    from deepint import Organization, Source
+    from aircore import Organization, Source
 
     org = Organization.build(organization_id="3a874c05-26d1-4b8c-894d-caf90e40078b")
     ws = org.workspaces.fetch(name='example')
@@ -126,7 +126,7 @@ Use workspaces
 
 .. code-block:: python3
 
-    from deepint import Organization, Credentials
+    from aircore import Organization, Credentials
 
     # load organization
     credentials = Credentials.build(token='<your-token>')
@@ -161,7 +161,7 @@ Use sources
 .. code-block:: python3
 
     import pandas as pd
-    from deepint import Organization
+    from aircore import Organization
 
     org = Organization.build(organization_id="3a874c05-26d1-4b8c-894d-caf90e40078b")
     ws = org.workspaces.fetch(workspace_id='example')
@@ -235,7 +235,7 @@ Use Real Time Sources
 .. code-block:: python3
 
     import pandas as pd
-    from deepint import Organization
+    from aircore import Organization
 
     org = Organization.build(organization_id="3a874c05-26d1-4b8c-894d-caf90e40078b")
     ws = org.workspaces.fetch(workspace_id='example')
@@ -278,7 +278,7 @@ Use External sources
 .. code-block:: python3
 
     import pandas as pd
-    from deepint import Organization
+    from aircore import Organization
 
     org = Organization.build(organization_id="3a874c05-26d1-4b8c-894d-caf90e40078b")
     ws = org.workspaces.fetch(workspace_id='example')
@@ -313,7 +313,7 @@ Use models
 .. code-block:: python3
 
     import pandas as pd
-    from deepint import Organization, Model, Task
+    from aircore import Organization, Model, Task
 
     org = Organization.build(organization_id="3a874c05-26d1-4b8c-894d-caf90e40078b")
     ws = org.workspaces.fetch(name='example')
@@ -353,8 +353,8 @@ Use tasks
 .. code-block:: python3
 
     import pandas as pd
-    from deepint import Organization, Model, Task, TaskStatus
-    from deepint DeepintTaskError
+    from aircore import Organization, Model, Task, TaskStatus
+    from aircore import DeepintTaskError
 
     org = Organization.build(organization_id="3a874c05-26d1-4b8c-894d-caf90e40078b")
     ws = org.workspaces.fetch(name='example')
@@ -387,7 +387,7 @@ Use visualizations
 .. code-block:: python3
 
     import pandas as pd
-    from deepint import Organization, Visualization, Source
+    from aircore import Organization, Visualization, Source
 
     # load organization and create workspace
     org = Organization.build(organization_id='a1faa528-1d42-4cf0-ae04-e122d0ddf9aa')
@@ -418,7 +418,7 @@ Use dashboards
 
 .. code-block:: python3
 
-    from deepint import Credentials, Organization, Dashboard
+    from aircore import Credentials, Organization, Dashboard
 
     # load organization and create workspace
     org = Organization.build(organization_id='e612d27d-9c81-479f-a35f-85cac80c0718')
@@ -445,7 +445,7 @@ Use emails
 
 .. code-block:: python3
 
-    from deepint import Organization
+    from aircore import Organization
 
     # load organization and create workspace
     org = Organization.build(organization_id='e612d27d-9c81-479f-a35f-85cac80c0718')
@@ -471,7 +471,7 @@ These operations need AIR-Core 1.1 or later.
 
 .. code-block:: python3
 
-    from deepint import Organization
+    from aircore import Organization
 
     org = Organization.build(organization_id='e612d27d-9c81-479f-a35f-85cac80c0718')
     ws = org.workspaces.fetch(name='example')
@@ -495,7 +495,7 @@ The alerts are now **automations** (AIR-Core API v2): the simple notices and the
 
 .. code-block:: python3
 
-    from deepint import Organization, Automation
+    from aircore import Organization, Automation
 
     org = Organization.build(organization_id='e612d27d-9c81-479f-a35f-85cac80c0718')
     ws = org.workspaces.fetch(name='example')
@@ -577,7 +577,7 @@ The SDK calls AIR-Core API v2 (``/api/v2/...``), which serves every operation of
 
 .. code-block:: python3
 
-    from deepint import set_api_version, get_api_version
+    from aircore import set_api_version, get_api_version
 
     print(get_api_version())  # 'v2'
     set_api_version('v1')     # only to keep calling the deprecated API v1
@@ -588,7 +588,7 @@ Use custom endpoint
 
 .. code-block:: python3
 
-    from deepint import Organization
+    from aircore import Organization
 
     # load organization and create workspace
     org = Organization.build(organization_id='e612d27d-9c81-479f-a35f-85cac80c0718')

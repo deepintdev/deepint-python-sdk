@@ -24,7 +24,7 @@ copyright = '2023 Deep Intelligence'
 author = 'Deep Intelligence'
 
 # The full version, including alpha/beta/rc tags
-release = '2.0.0'
+release = '2.1.0'
 
 
 # -- General configuration ---------------------------------------------------
@@ -106,7 +106,7 @@ html_static_path = ['_static']
 # -- Options for HTMLHelp output ---------------------------------------------
 
 # Output file base name for HTML help builder.
-htmlhelp_basename = 'deepint_python_doc'
+htmlhelp_basename = 'aircore_python_doc'
 
 
 # -- Options for manual page output ------------------------------------------
@@ -114,7 +114,7 @@ htmlhelp_basename = 'deepint_python_doc'
 # One entry per manual page. List of tuples
 # (source start file, name, description, authors, manual section).
 man_pages = [
-    (master_doc, 'deepint', 'AIR-Core Python SDK Documentation',
+    (master_doc, 'aircore', 'AIR-Core Python SDK Documentation',
      [author], 1)
 ]
 
@@ -125,8 +125,8 @@ man_pages = [
 # (source start file, target name, title, author,
 #  dir menu entry, description, category)
 texinfo_documents = [
-    (master_doc, 'deepint', 'AIR-Core Python SDK Documentation',
-     author, 'deepint', 'AIR-Core Python SDK.',
+    (master_doc, 'aircore', 'AIR-Core Python SDK Documentation',
+     author, 'aircore', 'AIR-Core Python SDK.',
      'Developement'),
 ]
 

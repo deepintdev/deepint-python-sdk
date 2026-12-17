@@ -1,0 +1,2 @@
+include LICENSE.txt README.md README.es.md CHANGELOG.md requirements.txt
+include tests/requirements.txt docs/requirements.txt
