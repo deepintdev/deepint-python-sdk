@@ -11,7 +11,7 @@ The SDK is published as `aircore-sdk` and imported as `aircore`. Existing code k
 - Every request to the API sends the user agent `aircore-python/<version>`; `aircore.__version__` and `aircore.USER_AGENT` expose them.
 - Python 3.8 or later is required, and the unused `asyncio` and `configparser` backports are no longer installed.
 - The release workflow no longer publishes to PyPI on every push to `master`: it builds and checks the sdist and wheel of both distributions and keeps them as an artifact. The distributions are uploaded to PyPI by hand.
-- CI runs the offline tests on pull requests too, on Python 3.9, 3.12 and 3.13.
+- CI runs the offline tests on pull requests too, on Python 3.12, 3.13 and 3.14. The documentation builds with current Sphinx (Python 3.12, also on Read the Docs).
 
 ### Deprecated
 - `import deepint` keeps working as an alias that re-exports `aircore` (the same objects and submodules, for example `deepint.core.Model is aircore.core.Model`) and emits a `DeprecationWarning` that asks to `import aircore`.
