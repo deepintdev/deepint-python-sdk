@@ -16,11 +16,11 @@ An automation watches a source and acts. AIR-Core saves a new automation as a **
 - anything else (a schedule, a model, the ``cni`` operator, another recipient, rows written, created disabled)
   is a flow.
 
-Every create and update answers how it was saved and why (:obj:`deepint.core.automation.Automation.saved_as`).
+Every create and update answers how it was saved and why (:obj:`aircore.core.automation.Automation.saved_as`).
 Editing never changes the kind: a flow stays a flow, and a change that would turn a notice into a flow is
 refused with HTTP 409 ``NOT_A_NOTICE`` (create a new automation instead). The notices of a metric, of the
 quality of a source or of the monitoring of a model only change their name and description (409 ``NOTICE_FIXED``).
-These answers are raised as :obj:`deepint.error.DeepintHTTPError` with that ``code``.
+These answers are raised as :obj:`aircore.error.DeepintHTTPError` with that ``code``.
 """
 
 import enum
@@ -62,7 +62,7 @@ class AutomationKind(enum.Enum):
 
     @classmethod
     def from_string(cls, _str: str) -> 'AutomationKind':
-        """Builds the :obj:`deepint.core.automation.AutomationKind` from a :obj:`str`.
+        """Builds the :obj:`aircore.core.automation.AutomationKind` from a :obj:`str`.
 
         Args:
             _str: name of the kind (``'notice'`` or ``'flow'``).
@@ -85,7 +85,7 @@ class AutomationInfo:
 
     Attributes:
         automation_id: automation's id.
-        kind: :obj:`deepint.core.automation.AutomationKind` (notice or flow).
+        kind: :obj:`aircore.core.automation.AutomationKind` (notice or flow).
         automation_type: a simple notice: update, stall, metric, quality or model. None for a flow.
         name: automation's name.
         description: automation's description.
@@ -194,13 +194,13 @@ class Automation:
     """An AIR-Core automation: a simple notice or a flow of a workspace (API v2).
 
     Note: This class should not be instanced directly, and it's recommended to use the
-    :obj:`deepint.core.automation.Automation.build` or :obj:`deepint.core.automation.Automation.from_url` methods,
-    or the :obj:`deepint.core.workspace.WorkspaceAutomations` of a workspace (``workspace.automations``).
+    :obj:`aircore.core.automation.Automation.build` or :obj:`aircore.core.automation.Automation.from_url` methods,
+    or the :obj:`aircore.core.workspace.WorkspaceAutomations` of a workspace (``workspace.automations``).
 
     Attributes:
         organization_id: organization where the automation is located.
         workspace_id: workspace where the automation is located.
-        info: :obj:`deepint.core.automation.AutomationInfo` with the automation's information.
+        info: :obj:`aircore.core.automation.AutomationInfo` with the automation's information.
         saved_as: after a create or an update, how AIR-Core saved it and why: ``{'kind': 'notice'|'flow', 'reason': ...}``
             (STALL or SIMPLE for a notice; SCHEDULE, MODEL, ALERT_CONDITION, OPERATOR, COLUMN, MIN_ROWS, APPEND,
             NO_EMAIL, EMAIL_NOT_LIST or OFF for a flow). None until then.
@@ -208,7 +208,7 @@ class Automation:
             made it (or by ``rotate_secret=True`` on a flow). None otherwise.
         warnings: warnings of the last create or update (``LIST_EMPTY``: the notice list has no address yet).
         credentials: credentials to authenticate with AIR-Core API and be allowed to perform operations over the
-            automation. If not provided, the credentials are generated with the :obj:`deepint.auth.credentials.Credentials.build`.
+            automation. If not provided, the credentials are generated with the :obj:`aircore.auth.credentials.Credentials.build`.
     """
 
     def __init__(self, organization_id: str, workspace_id: str, credentials: Credentials, info: AutomationInfo) -> None:
@@ -276,7 +276,7 @@ class Automation:
             automation_id: automation's id (of a simple notice or of a flow; the id of a former alert is the
                 id of its simple notice).
             credentials: credentials to authenticate with AIR-Core API. If not provided, the credentials are
-                generated with the :obj:`deepint.auth.credentials.Credentials.build`.
+                generated with the :obj:`aircore.auth.credentials.Credentials.build`.
 
         Returns:
             the automation.
@@ -299,7 +299,7 @@ class Automation:
             url: the automation's API URL.
             organization_id: the id of the organization (the API URL does not contain it).
             credentials: credentials to authenticate with AIR-Core API. If not provided, the credentials are
-                generated with the :obj:`deepint.auth.credentials.Credentials.build`.
+                generated with the :obj:`aircore.auth.credentials.Credentials.build`.
 
         Returns:
             the automation.
@@ -334,7 +334,7 @@ class Automation:
         """Changes the automation. Only the arguments given are sent; the rest keeps its value.
 
         Editing never changes the kind. A flow stays a flow (a new version of it). A simple notice of type update
-        or stall stays a simple notice: a change that would need a flow raises :obj:`deepint.error.DeepintHTTPError`
+        or stall stays a simple notice: a change that would need a flow raises :obj:`aircore.error.DeepintHTTPError`
         with code ``NOT_A_NOTICE`` (create a new automation instead). For a notice, ``actions`` replaces its webhook:
         ``{'type': 'webhook'}`` without ``url`` keeps the saved address, and leaving out the webhook action removes it.
         The notices of a metric, of the quality of a source or of the monitoring of a model only change ``name`` and
@@ -344,7 +344,7 @@ class Automation:
             name: name (up to 120 characters).
             description: description (up to 300 characters).
             enabled: whether it is on (a simple notice is always on).
-            trigger: what starts it, see :obj:`deepint.core.workspace.WorkspaceAutomations.create`.
+            trigger: what starts it, see :obj:`aircore.core.workspace.WorkspaceAutomations.create`.
             model: id of a model that predicts the new rows (a flow).
             retrain: retraining of the model (``'never'``, ``'if_due'`` or ``'always'``; a flow).
             condition: when it acts.
@@ -398,7 +398,7 @@ class Automation:
         the newest 20 rows of its source (``rows_checked``, ``matched``, ``would_fire`` and up to 5 rows in
         ``preview`` for those who can read the sources); one of type stall, the hours without new data
         (``silent_hours``) against its limit (``after_hours``). The notices of a metric, of the quality of a source
-        or of the monitoring of a model raise :obj:`deepint.error.DeepintHTTPError` with code ``TEST_NOT_AVAILABLE``.
+        or of the monitoring of a model raise :obj:`aircore.error.DeepintHTTPError` with code ``TEST_NOT_AVAILABLE``.
 
         Returns:
             the result of the test, as returned by the API.
@@ -442,13 +442,13 @@ class Automation:
 
 def list_automations(organization_id: str, workspace_id: str, credentials: Credentials,
                      kind: Optional[Union[str, AutomationKind]] = None) -> List[AutomationInfo]:
-    """Lists the automations of a workspace, by name (used by :obj:`deepint.core.workspace.WorkspaceAutomations`).
+    """Lists the automations of a workspace, by name (used by :obj:`aircore.core.workspace.WorkspaceAutomations`).
 
     Args:
         organization_id: organization of the workspace.
         workspace_id: the workspace.
         credentials: credentials to authenticate with AIR-Core API.
-        kind: ``'notice'`` or ``'flow'`` (or an :obj:`deepint.core.automation.AutomationKind`) to list only one kind.
+        kind: ``'notice'`` or ``'flow'`` (or an :obj:`aircore.core.automation.AutomationKind`) to list only one kind.
 
     Returns:
         the summary of each automation (``trigger``, ``condition`` and ``actions`` are only read in full).
@@ -466,7 +466,7 @@ def list_automations(organization_id: str, workspace_id: str, credentials: Crede
 
 def create_automation(organization_id: str, workspace_id: str, credentials: Credentials,
                       **fields) -> Automation:
-    """Creates an automation (used by :obj:`deepint.core.workspace.WorkspaceAutomations.create`).
+    """Creates an automation (used by :obj:`aircore.core.workspace.WorkspaceAutomations.create`).
 
     Returns:
         the automation, with ``saved_as``, ``webhook_secret`` and ``warnings`` of the creation.

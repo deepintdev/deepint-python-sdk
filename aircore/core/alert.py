@@ -8,9 +8,9 @@
 .. deprecated:: 2.0.0
     The alerts were removed from the AIR-Core API: API v2 replaced them with automations (simple notices and
     flows), and every route of the alerts in API v1 answers HTTP 410 Gone with the code ``ALERTS_REMOVED``.
-    Every method of this module that called the API raises :obj:`deepint.error.DeepintAlertsRemovedError`,
-    naming the method that replaces it. Use :obj:`deepint.core.automation.Automation` and
-    ``workspace.automations`` (:obj:`deepint.core.workspace.WorkspaceAutomations`) instead. A former alert keeps
+    Every method of this module that called the API raises :obj:`aircore.error.DeepintAlertsRemovedError`,
+    naming the method that replaces it. Use :obj:`aircore.core.automation.Automation` and
+    ``workspace.automations`` (:obj:`aircore.core.workspace.WorkspaceAutomations`) instead. A former alert keeps
     its id as a simple notice: ``Automation.build(organization_id, workspace_id, automation_id=alert_id)``.
 
     The classes are kept so that code importing them keeps loading; :obj:`AlertWebhook.verify_signature` still works,
@@ -36,7 +36,7 @@ class AlertType(enum.Enum):
     """Types of the former alerts.
 
     .. deprecated:: 2.0.0
-        Alerts are now automations; the type of a simple notice is :obj:`deepint.core.automation.AutomationInfo.automation_type`.
+        Alerts are now automations; the type of a simple notice is :obj:`aircore.core.automation.AutomationInfo.automation_type`.
     """
 
     update = 0
@@ -44,13 +44,13 @@ class AlertType(enum.Enum):
 
     @classmethod
     def from_string(cls, _str: str) -> 'AlertType':
-        """Builds the :obj:`deepint.core.alert.AlertType` from a :obj:`str`.
+        """Builds the :obj:`aircore.core.alert.AlertType` from a :obj:`str`.
 
         Args:
             _str: name of the alert type.
 
         Returns:
-            the alert type converted to :obj:`deepint.core.alert.AlertType`.
+            the alert type converted to :obj:`aircore.core.alert.AlertType`.
         """
 
         return cls.unknown if _str not in [e.name for e in cls] else cls[_str]
@@ -70,7 +70,7 @@ class AlertInfo:
     """Stores the information of an AIR-Core alert.
 
     .. deprecated:: 2.0.0
-        Alerts are now automations: use :obj:`deepint.core.automation.AutomationInfo`.
+        Alerts are now automations: use :obj:`aircore.core.automation.AutomationInfo`.
 
     Attributes:
         alert_id: alert's id in format uuid4.
@@ -201,7 +201,7 @@ class AlertInstances:
     """The instances (firings) of an alert.
 
     .. deprecated:: 2.0.0
-        Removed from the AIR-Core API. Use :obj:`deepint.core.automation.Automation.history`.
+        Removed from the AIR-Core API. Use :obj:`aircore.core.automation.Automation.history`.
 
     Attributes:
         alert: the alert with which to operate with its instances
@@ -215,7 +215,7 @@ class AlertInstances:
         self.alert = alert
 
     def fetch(self) -> List[Dict]:
-        """Raises :obj:`deepint.error.DeepintAlertsRemovedError`. Use :obj:`deepint.core.automation.Automation.history`.
+        """Raises :obj:`aircore.error.DeepintAlertsRemovedError`. Use :obj:`aircore.core.automation.Automation.history`.
 
         .. deprecated:: 2.0.0
         """
@@ -227,8 +227,8 @@ class AlertWebhook:
 
     .. deprecated:: 2.0.0
         Removed from the AIR-Core API. The webhook of an automation is one of its actions
-        (``{'type': 'webhook', 'url': ...}``): set it with :obj:`deepint.core.automation.Automation.update` or when it is
-        created, and check received events with :obj:`deepint.core.automation.Automation.verify_webhook_signature`.
+        (``{'type': 'webhook', 'url': ...}``): set it with :obj:`aircore.core.automation.Automation.update` or when it is
+        created, and check received events with :obj:`aircore.core.automation.Automation.verify_webhook_signature`.
         :obj:`AlertWebhook.verify_signature` still works.
 
     Attributes:
@@ -240,15 +240,15 @@ class AlertWebhook:
         self.alert = alert
 
     def get(self, limit: int = 20) -> Dict[str, Any]:
-        """Raises :obj:`deepint.error.DeepintAlertsRemovedError`. The webhook is in the ``actions`` of
-        :obj:`deepint.core.automation.Automation.load`.
+        """Raises :obj:`aircore.error.DeepintAlertsRemovedError`. The webhook is in the ``actions`` of
+        :obj:`aircore.core.automation.Automation.load`.
 
         .. deprecated:: 2.0.0
         """
         _removed('Alert.webhook.get()', "Automation.load() (the webhook is in info.actions)")
 
     def set(self, url: str, enabled: bool = True) -> Dict[str, Any]:
-        """Raises :obj:`deepint.error.DeepintAlertsRemovedError`. Use
+        """Raises :obj:`aircore.error.DeepintAlertsRemovedError`. Use
         ``Automation.update(actions=[{'type': 'email', 'to': 'list'}, {'type': 'webhook', 'url': url}])``.
 
         .. deprecated:: 2.0.0
@@ -256,7 +256,7 @@ class AlertWebhook:
         _removed('Alert.webhook.set()', "Automation.update(actions=[..., {'type': 'webhook', 'url': url}])")
 
     def delete(self):
-        """Raises :obj:`deepint.error.DeepintAlertsRemovedError`. Use :obj:`deepint.core.automation.Automation.update`
+        """Raises :obj:`aircore.error.DeepintAlertsRemovedError`. Use :obj:`aircore.core.automation.Automation.update`
         with ``actions`` without the webhook action.
 
         .. deprecated:: 2.0.0
@@ -264,14 +264,14 @@ class AlertWebhook:
         _removed('Alert.webhook.delete()', "Automation.update(actions=[...]) without the webhook action")
 
     def rotate_secret(self) -> Dict[str, Any]:
-        """Raises :obj:`deepint.error.DeepintAlertsRemovedError`. Use ``Automation.update(rotate_secret=True)`` (a flow).
+        """Raises :obj:`aircore.error.DeepintAlertsRemovedError`. Use ``Automation.update(rotate_secret=True)`` (a flow).
 
         .. deprecated:: 2.0.0
         """
         _removed('Alert.webhook.rotate_secret()', 'Automation.update(rotate_secret=True)')
 
     def test(self) -> Dict[str, Any]:
-        """Raises :obj:`deepint.error.DeepintAlertsRemovedError`. Use :obj:`deepint.core.automation.Automation.test`.
+        """Raises :obj:`aircore.error.DeepintAlertsRemovedError`. Use :obj:`aircore.core.automation.Automation.test`.
 
         .. deprecated:: 2.0.0
         """
@@ -281,7 +281,7 @@ class AlertWebhook:
     def verify_signature(secret: str, body: Union[bytes, str], signature_header: str) -> bool:
         """Checks the signature of a received event (receiver side). It does not call the API and keeps working.
 
-        Same as :obj:`deepint.core.automation.Automation.verify_webhook_signature`.
+        Same as :obj:`aircore.core.automation.Automation.verify_webhook_signature`.
 
         Args:
             secret: the signing secret of the webhook.
@@ -304,15 +304,15 @@ class Alert:
 
     .. deprecated:: 2.0.0
         The alerts were removed from the AIR-Core API (API v1 answers HTTP 410 Gone, code ``ALERTS_REMOVED``).
-        Every method that called the API raises :obj:`deepint.error.DeepintAlertsRemovedError`. Use
-        :obj:`deepint.core.automation.Automation`; a former alert is a simple notice with the same id.
+        Every method that called the API raises :obj:`aircore.error.DeepintAlertsRemovedError`. Use
+        :obj:`aircore.core.automation.Automation`; a former alert is a simple notice with the same id.
 
     Attributes:
         organization_id: organization where alert is located.
         workspace_id: workspace where alert is located.
-        info: :obj:`deepint.core.alert.AlertInfo` with the alert's information.
-        instances: :obj:`deepint.core.alert.AlertInstances` (deprecated).
-        webhook: :obj:`deepint.core.alert.AlertWebhook` (deprecated).
+        info: :obj:`aircore.core.alert.AlertInfo` with the alert's information.
+        instances: :obj:`aircore.core.alert.AlertInstances` (deprecated).
+        webhook: :obj:`aircore.core.alert.AlertWebhook` (deprecated).
         credentials: credentials to authenticate with AIR-Core API.
     """
 
@@ -348,7 +348,7 @@ class Alert:
 
     @classmethod
     def build(cls, organization_id: str, workspace_id: str, alert_id: str, credentials: Credentials = None) -> 'Alert':
-        """Raises :obj:`deepint.error.DeepintAlertsRemovedError`. Use
+        """Raises :obj:`aircore.error.DeepintAlertsRemovedError`. Use
         ``Automation.build(organization_id, workspace_id, automation_id=alert_id)``.
 
         .. deprecated:: 2.0.0
@@ -357,7 +357,7 @@ class Alert:
 
     @classmethod
     def from_url(cls, url: str, organization_id: str = None, credentials: Credentials = None) -> 'Alert':
-        """Raises :obj:`deepint.error.DeepintAlertsRemovedError`. Use :obj:`deepint.core.automation.Automation.from_url`
+        """Raises :obj:`aircore.error.DeepintAlertsRemovedError`. Use :obj:`aircore.core.automation.Automation.from_url`
         with the API v2 URL (``/api/v2/workspace/{workspace_id}/automations/{alert_id}``).
 
         .. deprecated:: 2.0.0
@@ -365,7 +365,7 @@ class Alert:
         _removed('Alert.from_url()', 'Automation.from_url(url) with /api/v2/workspace/{ws}/automations/{id}')
 
     def load(self):
-        """Raises :obj:`deepint.error.DeepintAlertsRemovedError`. Use :obj:`deepint.core.automation.Automation.load`.
+        """Raises :obj:`aircore.error.DeepintAlertsRemovedError`. Use :obj:`aircore.core.automation.Automation.load`.
 
         .. deprecated:: 2.0.0
         """
@@ -373,14 +373,14 @@ class Alert:
 
     def update(self, name: str = None, description: str = None, subscriptions: List[str] = None, color: str = None,
                alert_type: AlertType = None, source_id: str = None, condition: Dict[str, Any] = None, time_stall: int = None):
-        """Raises :obj:`deepint.error.DeepintAlertsRemovedError`. Use :obj:`deepint.core.automation.Automation.update`.
+        """Raises :obj:`aircore.error.DeepintAlertsRemovedError`. Use :obj:`aircore.core.automation.Automation.update`.
 
         .. deprecated:: 2.0.0
         """
         _removed('Alert.update()', 'Automation.update(name=..., trigger=..., condition=..., actions=...)')
 
     def delete(self):
-        """Raises :obj:`deepint.error.DeepintAlertsRemovedError`. Use :obj:`deepint.core.automation.Automation.delete`.
+        """Raises :obj:`aircore.error.DeepintAlertsRemovedError`. Use :obj:`aircore.core.automation.Automation.delete`.
 
         .. deprecated:: 2.0.0
         """

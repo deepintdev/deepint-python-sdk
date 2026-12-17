@@ -1,10 +1,10 @@
 Visualization
 =============
 
-.. autoclass:: deepint.core.Visualization
+.. autoclass:: aircore.core.Visualization
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.core.visualization.VisualizationInfo
+.. autoclass:: aircore.core.visualization.VisualizationInfo
    :exclude-members:
    :members:

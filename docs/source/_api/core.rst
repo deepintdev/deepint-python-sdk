@@ -1,7 +1,7 @@
-deepint.core
+aircore.core
 ================
 
-.. automodule:: deepint.core
+.. automodule:: aircore.core
    :special-members:
    :exclude-members:
    :members:

@@ -1,27 +1,27 @@
-deepint.error
+aircore.error
 =================
 
-.. automodule:: deepint.error
+.. automodule:: aircore.error
    :special-members:
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.error.DeepintBaseError
+.. autoclass:: aircore.error.DeepintBaseError
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.error.DeepintHTTPError
+.. autoclass:: aircore.error.DeepintHTTPError
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.error.DeepintCredentialsError
+.. autoclass:: aircore.error.DeepintCredentialsError
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.error.DeepintTaskError
+.. autoclass:: aircore.error.DeepintTaskError
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.error.DeepintAlertsRemovedError
+.. autoclass:: aircore.error.DeepintAlertsRemovedError
    :exclude-members:
    :members:

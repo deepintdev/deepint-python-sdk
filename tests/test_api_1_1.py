@@ -15,13 +15,14 @@ from unittest import mock
 
 import pandas as pd
 
-from deepint.auth import Credentials
-from deepint.core.alert import Alert, AlertInfo, AlertWebhook
-from deepint.core.model import Model, ModelFeature, ModelInfo
-from deepint.core.organization import Organization
-from deepint.core.source import FeatureType
-from deepint.error import DeepintAlertsRemovedError
-from deepint.util import handle_request
+from aircore import USER_AGENT
+from aircore.auth import Credentials
+from aircore.core.alert import Alert, AlertInfo, AlertWebhook
+from aircore.core.model import Model, ModelFeature, ModelInfo
+from aircore.core.organization import Organization
+from aircore.core.source import FeatureType
+from aircore.error import DeepintAlertsRemovedError
+from aircore.util import handle_request
 
 
 def response(body):
@@ -43,13 +44,13 @@ def model():
 
 class TestApi11(unittest.TestCase):
 
-    @mock.patch('deepint.util.request.requests.request')
+    @mock.patch('aircore.util.request.requests.request')
     def test_token_sent_without_extra_headers(self, request):
         request.return_value = response({})
         handle_request(credentials=CREDENTIALS, method='GET', path='/api/v1/who')
-        self.assertEqual(request.call_args.kwargs['headers'], {'x-auth-token': 'tkn'})
+        self.assertEqual(request.call_args.kwargs['headers'], {'x-auth-token': 'tkn', 'User-Agent': USER_AGENT})
 
-    @mock.patch('deepint.util.request.requests.request')
+    @mock.patch('aircore.util.request.requests.request')
     def test_explain_prediction_orders_inputs_like_the_model(self, request):
         request.return_value = response({'contributions': []})
         model().explanations.explain_prediction(pd.DataFrame([{'b': 2, 'a': 1}]), lang='en')
@@ -58,7 +59,7 @@ class TestApi11(unittest.TestCase):
         self.assertTrue(kwargs['url'].endswith('/api/v2/workspace/ws1/models/m1/explanation/prediction'))
         self.assertEqual(kwargs['json'], {'inputs': [1, 2], 'lang': 'en'})
 
-    @mock.patch('deepint.util.request.requests.request')
+    @mock.patch('aircore.util.request.requests.request')
     def test_global_importances_and_card(self, request):
         request.return_value = response({})
         m = model()
@@ -78,7 +79,7 @@ class TestApi11(unittest.TestCase):
             with self.assertRaises(DeepintAlertsRemovedError):
                 call()
 
-    @mock.patch('deepint.util.request.requests.request')
+    @mock.patch('aircore.util.request.requests.request')
     def test_explain_prediction_sends_missing_values_and_dates_as_json(self, request):
         request.return_value = response({'contributions': []})
         model().explanations.explain_prediction(pd.DataFrame([{'a': float('nan'), 'b': 2.0}]))
@@ -104,7 +105,7 @@ class TestApi11(unittest.TestCase):
         self.assertFalse(AlertWebhook.verify_signature('other', body, header))
         self.assertFalse(AlertWebhook.verify_signature('secret', body, None))
 
-    @mock.patch('deepint.util.request.requests.request')
+    @mock.patch('aircore.util.request.requests.request')
     def test_ai_activity_filters(self, request):
         request.return_value = response({'items': []})
         org = Organization('org1', CREDENTIALS, [], {})

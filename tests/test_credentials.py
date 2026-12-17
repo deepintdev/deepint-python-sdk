@@ -6,7 +6,7 @@
 # Offline tests for credentials loading. They do not need a running instance.
 
 import pytest
-from deepint import Credentials, DeepintCredentialsError
+from aircore import Credentials, DeepintCredentialsError
 
 ENV_VARS = ('AIRCORE_TOKEN', 'AIRCORE_INSTANCE', 'DEEPINT_TOKEN', 'DEEPINT_INSTANCE')
 

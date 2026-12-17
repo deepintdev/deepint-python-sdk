@@ -1,10 +1,10 @@
 Organization
 ============
 
-.. autoclass:: deepint.core.Organization
+.. autoclass:: aircore.core.Organization
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.core.organization.OrganizationWorkspaces
+.. autoclass:: aircore.core.organization.OrganizationWorkspaces
    :exclude-members:
    :members:

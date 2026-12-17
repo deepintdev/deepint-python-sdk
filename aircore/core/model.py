@@ -38,13 +38,13 @@ class ModelType(enum.Enum):
 
     @classmethod
     def from_string(cls, _str: str) -> 'ModelType':
-        """Builds the :obj:`deepint.core.model.ModelType` from a :obj:`str`.
+        """Builds the :obj:`aircore.core.model.ModelType` from a :obj:`str`.
 
         Args:
             _str: name of the model type.
 
         Returns:
-            the model type converted to :obj:`deepint.core.model.ModelType`.
+            the model type converted to :obj:`aircore.core.model.ModelType`.
         """
         return cls.unknown if _str not in [e.name for e in cls] else cls[_str]
 
@@ -76,13 +76,13 @@ class ModelMethod(enum.Enum):
 
     @classmethod
     def from_string(cls, _str: str) -> 'ModelMethod':
-        """Builds the :obj:`deepint.core.model.ModelMethod` from a :obj:`str`.
+        """Builds the :obj:`aircore.core.model.ModelMethod` from a :obj:`str`.
 
         Args:
             _str: name of the model method.
 
         Returns:
-            the model method converted to :obj:`deepint.core.model.ModelMethod`.
+            the model method converted to :obj:`aircore.core.model.ModelMethod`.
         """
         return cls.unknown if _str not in [e.name for e in cls] else cls[_str]
 
@@ -118,7 +118,7 @@ class ModelFeature:
     Attributes:
         index: Feature index, starting with 0.
         name: Feature name (max 120 characters).
-        input_type: The type of the feature. Must be one of the values given in :obj:`deepint.core.model.FeatureType`.
+        input_type: The type of the feature. Must be one of the values given in :obj:`aircore.core.model.FeatureType`.
     """
 
     def __init__(self, name: str, input_type: FeatureType, index: int = None) -> None:
@@ -295,7 +295,7 @@ class ModelInfo:
 class ModelPredictions:
     """Operates over the prediction options of a concrete model.
 
-    Note: This class should not be instanced, and only be used within an :obj:`deepint.core.model.Model`
+    Note: This class should not be instanced, and only be used within an :obj:`aircore.core.model.Model`
 
     Attributes:
         model: the model with which to operate with its predictions
@@ -324,7 +324,7 @@ class ModelPredictions:
         """Uses a model to predict a single input.
 
         Note: The maximum number of instances to evaluate at once is one. For the evaluation of more instances,
-            check the :obj:`deepint.core.model.ModelPredictions.predict_batch`
+            check the :obj:`aircore.core.model.ModelPredictions.predict_batch`
 
         Args:
             data: data to be used as prediction inputs. The column names must correspond to the model's input feature names.
@@ -515,7 +515,7 @@ class ModelPredictions:
 class ModelExplanations:
     """Explains the predictions of a concrete model (SHAP), when the explainability module of the instance is enabled.
 
-    Note: This class should not be instanced, and only be used within an :obj:`deepint.core.model.Model`
+    Note: This class should not be instanced, and only be used within an :obj:`aircore.core.model.Model`
 
     Attributes:
         model: the model whose predictions are explained
@@ -578,19 +578,19 @@ class ModelExplanations:
 class Model:
     """An AIR-Core model.
 
-    Note: This class should not be instanced directly, and it's recommended to use the :obj:`deepint.core.model.Model.build`
-    or :obj:`deepint.core.model.Model.from_url` methods.
+    Note: This class should not be instanced directly, and it's recommended to use the :obj:`aircore.core.model.Model.build`
+    or :obj:`aircore.core.model.Model.from_url` methods.
 
     Attributes:
         organization_id: organization where model is located.
         workspace_id: workspace where model is located.
-        info: :obj:`deepint.core.model.ModelInfo` to operate with model's information.
-        input_features: :obj:`list` of :obj:`deepint.core.model.ModelFeature` to operate with model's input features.
-        output_features: :obj:`list` of :obj:`deepint.core.model.ModelFeature` to operate with model's output features.
-        predictions: :obj:`deepint.core.model.ModelPredictions` to operate with model's predictions.
-        explanations: :obj:`deepint.core.model.ModelExplanations` to explain the model and its predictions.
+        info: :obj:`aircore.core.model.ModelInfo` to operate with model's information.
+        input_features: :obj:`list` of :obj:`aircore.core.model.ModelFeature` to operate with model's input features.
+        output_features: :obj:`list` of :obj:`aircore.core.model.ModelFeature` to operate with model's output features.
+        predictions: :obj:`aircore.core.model.ModelPredictions` to operate with model's predictions.
+        explanations: :obj:`aircore.core.model.ModelExplanations` to explain the model and its predictions.
         credentials: credentials to authenticate with AIR-Core API and be allowed to perform operations over the model. If
-                 not provided, the credentials are generated with the :obj:`deepint.auth.credentials.Credentials.build`.
+                 not provided, the credentials are generated with the :obj:`aircore.auth.credentials.Credentials.build`.
     """
 
     def __init__(self, organization_id: str, workspace_id: str, credentials: Credentials, info: ModelInfo,
@@ -655,7 +655,7 @@ class Model:
             workspace_id: workspace where model is located.
             model_id: model's id.
             credentials: credentials to authenticate with AIR-Core API and be allowed to perform operations over the model. If
-                 not provided, the credentials are generated with the :obj:`deepint.auth.credentials.Credentials.build`.
+                 not provided, the credentials are generated with the :obj:`aircore.auth.credentials.Credentials.build`.
 
         Returns:
             the model build with the given parameters and credentials.
@@ -688,7 +688,7 @@ class Model:
             url: the model's API or web associated URL.
             organization_id: the id of the organziation. Must be providen if the API URL is used.
             credentials: credentials to authenticate with AIR-Core API and be allowed to perform operations over the model. If
-                 not provided, the credentials are generated with the :obj:`deepint.auth.credentials.Credentials.build`.
+                 not provided, the credentials are generated with the :obj:`aircore.auth.credentials.Credentials.build`.
 
         Returns:
             the model build with the URL and credentials.
@@ -735,8 +735,8 @@ class Model:
         """Updates a model's name and description.
 
         Args:
-            name: model's name. If not provided the model's name stored in the :obj:`deepint.core.model.Model.model_info` attribute is taken.
-            descrpition: model's description. If not provided the model's description stored in the :obj:`deepint.core.model.Model.model_info` attribute is taken.
+            name: model's name. If not provided the model's name stored in the :obj:`aircore.core.model.Model.model_info` attribute is taken.
+            descrpition: model's description. If not provided the model's description stored in the :obj:`aircore.core.model.Model.model_info` attribute is taken.
         """
 
         # check parameters

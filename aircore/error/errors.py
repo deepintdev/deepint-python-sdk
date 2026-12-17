@@ -48,7 +48,7 @@ class DeepintHTTPError(DeepintBaseError):
 
 
 class DeepintCredentialsError(DeepintBaseError):
-    """Exception thrown when in the building process of a :obj:`deepint_sdk.credentials.Credentials` a token is not found.
+    """Exception thrown when in the building process of a :obj:`aircore.credentials.Credentials` a token is not found.
 
     """
 
@@ -58,7 +58,7 @@ class DeepintCredentialsError(DeepintBaseError):
 
 
 class DeepintTaskError(DeepintBaseError):
-    """Exception raised when in the :obj:`deepint_sdk.core.Task.resolve` method, the task fails.
+    """Exception raised when in the :obj:`aircore.core.Task.resolve` method, the task fails.
 
     Args:
         task: id of the failed task.
@@ -78,10 +78,10 @@ class DeepintAlertsRemovedError(DeepintHTTPError):
     AIR-Core API v2 replaced the alerts with automations (simple notices and flows), and every route of the
     alerts in API v1 answers HTTP 410 Gone with the code ``ALERTS_REMOVED``. The SDK raises this exception
     before sending the request when a deprecated alert method is called, and also when the API answers 410
-    ``ALERTS_REMOVED`` (for example, to a :obj:`deepint.util.CustomEndpointCall`).
+    ``ALERTS_REMOVED`` (for example, to a :obj:`aircore.util.CustomEndpointCall`).
 
-    Use :obj:`deepint.core.workspace.WorkspaceAutomations` (``workspace.automations``) and
-    :obj:`deepint.core.automation.Automation` instead.
+    Use :obj:`aircore.core.workspace.WorkspaceAutomations` (``workspace.automations``) and
+    :obj:`aircore.core.automation.Automation` instead.
 
     Attributes:
         code: always ``ALERTS_REMOVED``.

@@ -144,7 +144,7 @@ class WorkspaceInfo:
 class WorkspaceVisualizations:
     """Operates over the visualizations of a concrete workspace.
 
-    Note: This class should not be instanced, and only be used within an :obj:`deepint.core.workspace.Workspace`.
+    Note: This class should not be instanced, and only be used within an :obj:`aircore.core.workspace.Workspace`.
 
     Attributes:
         workspace: the workspace with which to operate with its visualizations.
@@ -226,7 +226,7 @@ class WorkspaceVisualizations:
             visualization_id: visualization's id to search by.
             name: visualization's name to search by.
             force_reload: if set to True, visualizations are reloaded before the search with the
-                :obj:`deepint.core.workspace.WorkspaceVisualizations.load` method.
+                :obj:`aircore.core.workspace.WorkspaceVisualizations.load` method.
 
         Returns:
             retrieved visualization if found, and in other case None.
@@ -262,10 +262,10 @@ class WorkspaceVisualizations:
 
         Args:
             force_reload: if set to True, visualizations are reloaded before the search with the
-                :obj:`deepint.core.workspace.WorkspaceVisualization.load` method.
+                :obj:`aircore.core.workspace.WorkspaceVisualization.load` method.
 
         Yields:
-            :obj:`deepint.core.workspace.Visualization`: The next visualization returned by deeepint.net API.
+            :obj:`aircore.core.workspace.Visualization`: The next visualization returned by deeepint.net API.
 
         Returns:
             the workspace's visualizations.
@@ -284,7 +284,7 @@ class WorkspaceVisualizations:
 class WorkspaceDashboards:
     """Operates over the dashboards of a concrete workspace.
 
-    Note: This class should not be instanced, and only be used within an :obj:`deepint.core.workspace.Workspace`.
+    Note: This class should not be instanced, and only be used within an :obj:`aircore.core.workspace.Workspace`.
 
     Attributes:
         workspace: the workspace with which to operate with its dashboards.
@@ -372,7 +372,7 @@ class WorkspaceDashboards:
             dashboard_id: dashboard's id to search by.
             name: dashboard's name to search by.
             force_reload: if set to True, dashboards are reloaded before the search with the
-                :obj:`deepint.core.workspace.WorkspaceDashboards.load` method.
+                :obj:`aircore.core.workspace.WorkspaceDashboards.load` method.
 
         Returns:
             Retrieved dashboard if found, and in other case None.
@@ -408,10 +408,10 @@ class WorkspaceDashboards:
 
         Args:
             force_reload: if set to True, dashboards are reloaded before the search with the
-                :obj:`deepint.core.workspace.WorkspaceDashboard.load` method.
+                :obj:`aircore.core.workspace.WorkspaceDashboard.load` method.
 
         Yields:
-            :obj:`deepint.core.workspace.Dashboard`: The next dashboard returned by deeepint.net API.
+            :obj:`aircore.core.workspace.Dashboard`: The next dashboard returned by deeepint.net API.
 
         Returns:
             the workspace's dashboards.
@@ -430,7 +430,7 @@ class WorkspaceDashboards:
 class WorkspaceEmails:
     """Operates over the emails of a concrete workspace.
 
-    Note: This class should not be instanced, and only be used within an :obj:`deepint.core.workspace.Workspace`.
+    Note: This class should not be instanced, and only be used within an :obj:`aircore.core.workspace.Workspace`.
 
     Attributes:
         workspace: the workspace with which to operate with its visualizations.
@@ -525,7 +525,7 @@ class WorkspaceEmails:
             email_id: email's id to search by.
             email: emails's name to search by.
             force_reload: if set to True, emails are reloaded before the search with the
-                :obj:`deepint.core.workspace.WorkspaceEmails.load` method.
+                :obj:`aircore.core.workspace.WorkspaceEmails.load` method.
 
         Returns:
             Retrieved emails if found, and in other case None.
@@ -560,7 +560,7 @@ class WorkspaceEmails:
 
         Args:
             force_reload: if set to True, emails are reloaded before the search with the
-                :obj:`deepint.core.workspace.WorkspaceEmails.load` method.
+                :obj:`aircore.core.workspace.WorkspaceEmails.load` method.
 
         Returns:
             the workspace's emails.
@@ -578,7 +578,7 @@ class WorkspaceEmails:
 class WorkspaceSources:
     """Operates over the sources of a concrete workspace.
 
-    Note: This class should not be instanced, and only be used within an :obj:`deepint.core.workspace.Workspace`.
+    Note: This class should not be instanced, and only be used within an :obj:`aircore.core.workspace.Workspace`.
 
     Attributes:
         workspace: the workspace with which to operate with its sources.
@@ -670,10 +670,10 @@ class WorkspaceSources:
             feature_b: Match feature for join in the second origin source (origin_source_b).
             is_encrypted: true to encrypt the data source
             is_shuffled: true to shuffle instances
-            wait_for_creation: if set to true, it waits until the source is created and a Source is returned. Otherwise it returns a :obj:`deepint.core.Task`, that when resolved, the new source id will be returned and the source will not be added to the local state, beign neccesary to update it manually with the method :obj:`deepint.core.WorkspaceSources.load`.
+            wait_for_creation: if set to true, it waits until the source is created and a Source is returned. Otherwise it returns a :obj:`aircore.core.Task`, that when resolved, the new source id will be returned and the source will not be added to the local state, beign neccesary to update it manually with the method :obj:`aircore.core.WorkspaceSources.load`.
 
         Returns:
-            the created source if wait_for_creation set to True, otherwise the :obj:`deepint.core.Task`
+            the created source if wait_for_creation set to True, otherwise the :obj:`aircore.core.Task`
         """
 
         # check
@@ -836,10 +836,10 @@ class WorkspaceSources:
             port: Port number
             mqtt_topics: For MQTT, list of topics split by commas.
             mqtt_fields: List of expected fields for MQTT. Read AIR-Core advanced documentation for more information.
-            wait_for_creation: if set to true, it waits until the source is created and a Source is returned. Otherwise it returns a :obj:`deepint.core.Task`, that when resolved, the new source id will be returned and the source will not be added to the local state, beign neccesary to update it manually with the method :obj:`deepint.core.WorkspaceSources.load`.
+            wait_for_creation: if set to true, it waits until the source is created and a Source is returned. Otherwise it returns a :obj:`aircore.core.Task`, that when resolved, the new source id will be returned and the source will not be added to the local state, beign neccesary to update it manually with the method :obj:`aircore.core.WorkspaceSources.load`.
 
         Returns:
-            the created source if wait_for_creation set to True, otherwise the :obj:`deepint.core.Task`
+            the created source if wait_for_creation set to True, otherwise the :obj:`aircore.core.Task`
         """
 
         # preprocess parameters
@@ -1016,7 +1016,7 @@ class WorkspaceSources:
     def create_if_not_exists(self, name: str) -> Source:
         """Creates a source and initializes it, if it doesn't exist any source with same name.
 
-        The source is created with the :obj:`deepint.core.worksapce.WorkspaceSources.create`, so it's reccomended to
+        The source is created with the :obj:`aircore.core.worksapce.WorkspaceSources.create`, so it's reccomended to
         read the documentation of that method to learn more about the possible artguments of creation.
         Before creation, the source is loaded and stored locally in the internal list of sources in the current instance.
 
@@ -1040,10 +1040,10 @@ class WorkspaceSources:
     def create_else_update(self, name: str, data: pd.DataFrame, delete_instances_on_feature_update: bool = True, **kwargs) -> Source:
         """Creates a source and initializes it, if it doesn't exist any source with same name. Else updates the source's instances.
 
-        The source is created with the :obj:`deepint.core.worksapce.WorkspaceSources.create_and_initialize`, so it's
+        The source is created with the :obj:`aircore.core.worksapce.WorkspaceSources.create_and_initialize`, so it's
         reccomended to read the documentation of that method to learn more about the possible arguments of creation  (that can be
         providen in kwargs). Before creation, the source is loaded and stored locally in the internal list of sources in the
-        current instance. Also it's remmarkable that the source instance's are updated with the :obj:`deepint.core.source.SourceInstances.update`
+        current instance. Also it's remmarkable that the source instance's are updated with the :obj:`aircore.core.source.SourceInstances.update`
         method, so it's reccomended to read the documentation of that method to learn more about the possible arguments of update (that
         can be providen in the kwargs).
 
@@ -1108,7 +1108,7 @@ class WorkspaceSources:
             source_id: source's id to search by.
             name: source's name to search by.
             force_reload: if set to True, sources are reloaded before the search with the
-                :obj:`deepint.core.workspace.WorkspaceSources.load` method.
+                :obj:`aircore.core.workspace.WorkspaceSources.load` method.
 
         Returns:
             retrieved source if found, and in other case None.
@@ -1144,10 +1144,10 @@ class WorkspaceSources:
 
         Args:
             force_reload: if set to True, sources are reloaded before the search with the
-                :obj:`deepint.core.workspace.WorkspaceSource.load` method.
+                :obj:`aircore.core.workspace.WorkspaceSource.load` method.
 
         Yields:
-            :obj:`deepint.core.workspace.Source`: The next source returned by deeepint.net API.
+            :obj:`aircore.core.workspace.Source`: The next source returned by deeepint.net API.
 
         Returns:
             the workspace's sources.
@@ -1166,7 +1166,7 @@ class WorkspaceSources:
 class WorkspaceTasks:
     """Operates over the tasks of a concrete workspace.
 
-    Note: This class should not be instanced, and only be used within an :obj:`deepint.core.workspace.Workspace`.
+    Note: This class should not be instanced, and only be used within an :obj:`aircore.core.workspace.Workspace`.
 
     Attributes:
         workspace: the workspace with which to operate with its tasks.
@@ -1220,7 +1220,7 @@ class WorkspaceTasks:
             task_id: task's id to search by.
             name: task's name to search by.
             force_reload: if set to True, tasks are reloaded before the search with the
-                :obj:`deepint.core.workspace.WorkspaceTasks.load` method.
+                :obj:`aircore.core.workspace.WorkspaceTasks.load` method.
 
         Returns:
             retrieved task if found, and in other case None.
@@ -1257,7 +1257,7 @@ class WorkspaceTasks:
         Args:
             status: task's status to search by.
             force_reload: if set to True, tasks are reloaded before the search with the
-                :obj:`deepint.core.workspace.WorkspaceTasks.load` method.
+                :obj:`aircore.core.workspace.WorkspaceTasks.load` method.
 
         Returns:
             list of tasks in the given status if found, and in other case an empty list.
@@ -1280,10 +1280,10 @@ class WorkspaceTasks:
 
         Args:
             force_reload: if set to True, tasks are reloaded before the search with the
-                :obj:`deepint.core.workspace.WorkspaceTask.load` method.
+                :obj:`aircore.core.workspace.WorkspaceTask.load` method.
 
         Yields:
-            :obj:`deepint.core.workspace.Task`: The next task returned by deeepint.net API.
+            :obj:`aircore.core.workspace.Task`: The next task returned by deeepint.net API.
 
         Returns:
             the workspace's tasks.
@@ -1304,8 +1304,8 @@ class WorkspaceAlerts:
 
     .. deprecated:: 2.0.0
         The alerts were removed from the AIR-Core API (API v1 answers HTTP 410 Gone, code ``ALERTS_REMOVED``):
-        they are now automations. Every method raises :obj:`deepint.error.DeepintAlertsRemovedError`. Use
-        ``workspace.automations`` (:obj:`deepint.core.workspace.WorkspaceAutomations`) instead.
+        they are now automations. Every method raises :obj:`aircore.error.DeepintAlertsRemovedError`. Use
+        ``workspace.automations`` (:obj:`aircore.core.workspace.WorkspaceAutomations`) instead.
 
     Attributes:
         workspace: the workspace of the alerts.
@@ -1324,7 +1324,7 @@ class WorkspaceAlerts:
         self.workspace = workspace
 
     def load(self):
-        """Raises :obj:`deepint.error.DeepintAlertsRemovedError`. Use ``workspace.automations.load()``.
+        """Raises :obj:`aircore.error.DeepintAlertsRemovedError`. Use ``workspace.automations.load()``.
 
         .. deprecated:: 2.0.0
         """
@@ -1332,8 +1332,8 @@ class WorkspaceAlerts:
 
     def create(self, name: str, description: str, subscriptions: List[str], color: str, alert_type: AlertType,
                source_id: str, condition: dict = None, time_stall: int = None) -> Alert:
-        """Raises :obj:`deepint.error.DeepintAlertsRemovedError`. Use ``workspace.automations.create(...)``
-        (:obj:`deepint.core.workspace.WorkspaceAutomations.create`).
+        """Raises :obj:`aircore.error.DeepintAlertsRemovedError`. Use ``workspace.automations.create(...)``
+        (:obj:`aircore.core.workspace.WorkspaceAutomations.create`).
 
         .. deprecated:: 2.0.0
         """
@@ -1341,7 +1341,7 @@ class WorkspaceAlerts:
                                         replacement="workspace.automations.create(name=..., trigger={'type': 'source_updated', 'source': source_id}, condition=...)")
 
     def fetch(self, alert_id: str = None, name: str = None, force_reload: bool = False) -> Optional[Alert]:
-        """Raises :obj:`deepint.error.DeepintAlertsRemovedError`. Use ``workspace.automations.fetch(automation_id=..., name=...)``.
+        """Raises :obj:`aircore.error.DeepintAlertsRemovedError`. Use ``workspace.automations.fetch(automation_id=..., name=...)``.
 
         .. deprecated:: 2.0.0
         """
@@ -1349,7 +1349,7 @@ class WorkspaceAlerts:
                                         replacement='workspace.automations.fetch(automation_id=alert_id, name=name)')
 
     def fetch_all(self, force_reload: bool = False) -> Generator[Alert, None, None]:
-        """Raises :obj:`deepint.error.DeepintAlertsRemovedError`. Use ``workspace.automations.fetch_all(kind='notice')``.
+        """Raises :obj:`aircore.error.DeepintAlertsRemovedError`. Use ``workspace.automations.fetch_all(kind='notice')``.
 
         .. deprecated:: 2.0.0
         """
@@ -1361,9 +1361,9 @@ class WorkspaceAutomations:
     """Operates over the automations of a workspace: its simple notices and its flows (AIR-Core API v2).
 
     A new automation is saved as a simple notice when it is exactly one and as a flow otherwise (see
-    :obj:`deepint.core.automation`); the answer says which and why (:obj:`deepint.core.automation.Automation.saved_as`).
+    :obj:`aircore.core.automation`); the answer says which and why (:obj:`aircore.core.automation.Automation.saved_as`).
 
-    Note: This class should not be instanced, and only be used within a :obj:`deepint.core.workspace.Workspace`
+    Note: This class should not be instanced, and only be used within a :obj:`aircore.core.workspace.Workspace`
     (``workspace.automations``).
 
     Attributes:
@@ -1396,7 +1396,7 @@ class WorkspaceAutomations:
         Returns:
             the summary of each automation (id, kind, type of a notice, name, description, enabled, source, created,
             last modified and, for a flow, the outcome of its last run). Read the trigger, condition and actions with
-            :obj:`deepint.core.workspace.WorkspaceAutomations.fetch` or :obj:`deepint.core.automation.Automation.load`.
+            :obj:`aircore.core.workspace.WorkspaceAutomations.fetch` or :obj:`aircore.core.automation.Automation.load`.
         """
 
         return list_automations(self.workspace.organization_id, self.workspace.info.workspace_id,
@@ -1417,7 +1417,7 @@ class WorkspaceAutomations:
         """Creates an automation in the workspace.
 
         AIR-Core saves it as a simple notice when it is exactly one, and as a flow otherwise (see
-        :obj:`deepint.core.automation`). ``automation.saved_as`` says which and why, ``automation.webhook_secret``
+        :obj:`aircore.core.automation`). ``automation.saved_as`` says which and why, ``automation.webhook_secret``
         has the signing secret of a new webhook (only now) and ``automation.warnings`` may have ``LIST_EMPTY``.
 
         Example:
@@ -1471,7 +1471,7 @@ class WorkspaceAutomations:
 
         Returns:
             the automation, or None if there is none with that name. An unknown id raises
-            :obj:`deepint.error.DeepintHTTPError` (``NOT_FOUND``).
+            :obj:`aircore.error.DeepintHTTPError` (``NOT_FOUND``).
         """
 
         if automation_id is None and name is None:
@@ -1490,7 +1490,7 @@ class WorkspaceAutomations:
         return automation
 
     def fetch_all(self, kind: Union[str, AutomationKind] = None, force_reload: bool = False) -> Generator[Automation, None, None]:
-        """Iterates over the automations of the workspace (their summaries; :obj:`deepint.core.automation.Automation.load`
+        """Iterates over the automations of the workspace (their summaries; :obj:`aircore.core.automation.Automation.load`
         reads one in full).
 
         Args:
@@ -1498,7 +1498,7 @@ class WorkspaceAutomations:
             force_reload: if True, the automations are read again from the API.
 
         Yields:
-            :obj:`deepint.core.automation.Automation`: the next automation.
+            :obj:`aircore.core.automation.Automation`: the next automation.
         """
 
         if force_reload or self._automations is None:
@@ -1513,7 +1513,7 @@ class WorkspaceAutomations:
         return self._wrap(AutomationInfo(automation_id=automation_id, kind=None))
 
     def update(self, automation_id: str, **fields) -> Dict[str, Any]:
-        """Changes an automation; see :obj:`deepint.core.automation.Automation.update` for the arguments.
+        """Changes an automation; see :obj:`aircore.core.automation.Automation.update` for the arguments.
 
         Returns:
             the answer of the API (``kind``, ``saved_as``, ``automation``, ...).
@@ -1522,7 +1522,7 @@ class WorkspaceAutomations:
         return self._get(automation_id).update(**fields)
 
     def delete(self, automation_id: str) -> Dict[str, Any]:
-        """Deletes an automation (see :obj:`deepint.core.automation.Automation.delete`)."""
+        """Deletes an automation (see :obj:`aircore.core.automation.Automation.delete`)."""
 
         response = self._get(automation_id).delete()
         if self._automations is not None:
@@ -1530,12 +1530,12 @@ class WorkspaceAutomations:
         return response
 
     def history(self, automation_id: str, page: int = None, limit: int = None) -> Dict[str, Any]:
-        """Reads the history of an automation (see :obj:`deepint.core.automation.Automation.history`)."""
+        """Reads the history of an automation (see :obj:`aircore.core.automation.Automation.history`)."""
 
         return self._get(automation_id).history(page=page, limit=limit)
 
     def test(self, automation_id: str) -> Dict[str, Any]:
-        """Tests an automation, with nothing sent or written (see :obj:`deepint.core.automation.Automation.test`)."""
+        """Tests an automation, with nothing sent or written (see :obj:`aircore.core.automation.Automation.test`)."""
 
         return self._get(automation_id).test()
 
@@ -1543,7 +1543,7 @@ class WorkspaceAutomations:
 class WorkspaceModels:
     """Operates over the models of a concrete workspace.
 
-    Note: This class should not be instanced, and only be used within an :obj:`deepint.core.workspace.Workspace`.
+    Note: This class should not be instanced, and only be used within an :obj:`aircore.core.workspace.Workspace`.
 
     Attributes:
         workspace: the workspace with which to operate with its models.
@@ -1598,7 +1598,7 @@ class WorkspaceModels:
             model_type: type of model (classifier or regressor).
             method: method for prediction (bayes, logistic, forest, etc.).
             source: source used to train the model.
-            target_feature_name: the feature that will be predicted. Within the :obj:`deepint.core.model.Model` is called output_feature.
+            target_feature_name: the feature that will be predicted. Within the :obj:`aircore.core.model.Model` is called output_feature.
             configuration: advanced model configuration.
             test_split_size: proportion of dataset to use for testing (between 0 and 1).
             shuffle_test_split: If set to True, it suffles the instances, else it follows the given order.
@@ -1680,7 +1680,7 @@ class WorkspaceModels:
             model_id: model's id to search by.
             name: model's name to search by.
             force_reload: if set to True, models are reloaded before the search with the
-                :obj:`deepint.core.workspace.WorkspaceModels.load` method.
+                :obj:`aircore.core.workspace.WorkspaceModels.load` method.
 
         Returns:
             retrieved model if found, and in other case None.
@@ -1716,10 +1716,10 @@ class WorkspaceModels:
 
         Args:
             force_reload: if set to True, models are reloaded before the search with the
-                :obj:`deepint.core.workspace.WorkspaceModel.load` method.
+                :obj:`aircore.core.workspace.WorkspaceModel.load` method.
 
         Yields:
-            :obj:`deepint.core.workspace.Model`: The next model returned by deeepint.net API.
+            :obj:`aircore.core.workspace.Model`: The next model returned by deeepint.net API.
 
         Returns:
             the workspace's models.
@@ -1738,24 +1738,24 @@ class WorkspaceModels:
 class Workspace:
     """An AIR-Core workspace.
 
-    Note: This class should not be instanced directly, and it's recommended to use the :obj:`deepint.core.workspace.Workspace.build`
-    or :obj:`deepint.core.workspace.Workspace.from_url` methods.
+    Note: This class should not be instanced directly, and it's recommended to use the :obj:`aircore.core.workspace.Workspace.build`
+    or :obj:`aircore.core.workspace.Workspace.from_url` methods.
 
     Attributes:
         organization_id: the organziation where workspace is located.
-        info: :obj:`deepint.core.workspace.WorkspaceInfo` to operate with workspace's information.
-        tasks: :obj:`deepint.core.workspace.WorkspaceTasks` to operate with workspace's tasks.
-        models: :obj:`deepint.core.workspace.WorkspaceModels` to operate with workspace's models.
-        automations: :obj:`deepint.core.workspace.WorkspaceAutomations` to operate with workspace's automations
+        info: :obj:`aircore.core.workspace.WorkspaceInfo` to operate with workspace's information.
+        tasks: :obj:`aircore.core.workspace.WorkspaceTasks` to operate with workspace's tasks.
+        models: :obj:`aircore.core.workspace.WorkspaceModels` to operate with workspace's models.
+        automations: :obj:`aircore.core.workspace.WorkspaceAutomations` to operate with workspace's automations
             (simple notices and flows).
-        alerts: deprecated, :obj:`deepint.core.workspace.WorkspaceAlerts`: every method raises
-            :obj:`deepint.error.DeepintAlertsRemovedError`; use ``automations``.
-        sources: :obj:`deepint.core.workspace.WorkspaceSources` to operate with workspace's sources.
-        dashboards: :obj:`deepint.core.workspace.WorkspaceDashboards` to operate with workspace's dashboards.
-        visualizations: :obj:`deepint.core.workspace.WorkspaceVisualizations` to operate with workspace's visualizations.
-        emails: :obj:`deepint.core.workspace.WorkspaceEmails` to operate with workspace's emails.
+        alerts: deprecated, :obj:`aircore.core.workspace.WorkspaceAlerts`: every method raises
+            :obj:`aircore.error.DeepintAlertsRemovedError`; use ``automations``.
+        sources: :obj:`aircore.core.workspace.WorkspaceSources` to operate with workspace's sources.
+        dashboards: :obj:`aircore.core.workspace.WorkspaceDashboards` to operate with workspace's dashboards.
+        visualizations: :obj:`aircore.core.workspace.WorkspaceVisualizations` to operate with workspace's visualizations.
+        emails: :obj:`aircore.core.workspace.WorkspaceEmails` to operate with workspace's emails.
         credentials: credentials to authenticate with AIR-Core API and be allowed to perform operations over the workspace. If
-                 not provided, the credentials are generated with the :obj:`deepint.auth.credentials.Credentials.build`.
+                 not provided, the credentials are generated with the :obj:`aircore.auth.credentials.Credentials.build`.
     """
 
     def __init__(self, organization_id: str, credentials: Credentials, info: WorkspaceInfo, sources: List[Source], models: List[Model],
@@ -1857,7 +1857,7 @@ class Workspace:
             organization_id: organization where workspace is located.
             workspace_id: workspace's id.
             credentials: credentials to authenticate with AIR-Core API and be allowed to perform operations over the workspace. If
-                 not provided, the credentials are generated with the :obj:`deepint.auth.credentials.Credentials.build`.
+                 not provided, the credentials are generated with the :obj:`aircore.auth.credentials.Credentials.build`.
 
         Returns:
             the workspace build with the given parameters and credentials.
@@ -1900,7 +1900,7 @@ class Workspace:
             url: the workspace's API or web associated URL.
             organization_id: the id of the organziation. Must be providen if the API URL is used.
             credentials: credentials to authenticate with AIR-Core API and be allowed to perform operations over the workspace. If
-                 not provided, the credentials are generated with the :obj:`deepint.auth.credentials.Credentials.build`.
+                 not provided, the credentials are generated with the :obj:`aircore.auth.credentials.Credentials.build`.
 
         Returns:
             the workspace build with the URL and credentials.
@@ -1942,8 +1942,8 @@ class Workspace:
         """Updates a workspace's name and description.
 
         Args:
-            name: workspace's name. If not provided the workspace's name stored in the :obj:`deepint.core.workspace.Workspace.workspace_info` attribute is taken.
-            description: workspace's description. If not provided the workspace's description stored in the :obj:`deepint.core.workspace.Workspace.workspace_info` attribute is taken.
+            name: workspace's name. If not provided the workspace's name stored in the :obj:`aircore.core.workspace.Workspace.workspace_info` attribute is taken.
+            description: workspace's description. If not provided the workspace's description stored in the :obj:`aircore.core.workspace.Workspace.workspace_info` attribute is taken.
         """
 
         # check parameters
@@ -1978,9 +1978,9 @@ class Workspace:
             folder_path: the path where the zip should be located. This parameter must contain the name of the file. By default is the
                 current folder.
             wait_for_download: if set to true the file is located automatically into the selected path. In other case, the method
-                returns a :obj:`deepint.core.task.Task`, that can be used later to get the ZIP with this metod, providing it into
+                returns a :obj:`aircore.core.task.Task`, that can be used later to get the ZIP with this metod, providing it into
                 the task parameter.
-            task: :obj:`deepint.core.task.Task` used to obtain the URL to download the ZIP in a delayed download (when the wait_for_download parameter is set to false).
+            task: :obj:`aircore.core.task.Task` used to obtain the URL to download the ZIP in a delayed download (when the wait_for_download parameter is set to false).
 
         Returns:
             The path to downloaded ZIP in the case of wait_for_download is set to True. In other case the task generated to build the ZIP.

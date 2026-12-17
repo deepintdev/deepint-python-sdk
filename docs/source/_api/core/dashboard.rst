@@ -1,10 +1,10 @@
 Dashboard
 =========
 
-.. autoclass:: deepint.core.Dashboard
+.. autoclass:: aircore.core.Dashboard
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.core.dashboard.DashboardInfo
+.. autoclass:: aircore.core.dashboard.DashboardInfo
    :exclude-members:
    :members:

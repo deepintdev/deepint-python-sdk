@@ -3,45 +3,65 @@ name: CI
 on:
   push:
     branches: [dev, master]
+  pull_request:
 
 jobs:
-  
+
   ci-docs:
     runs-on: ubuntu-latest
     steps:
     - name: downloading last version
-      uses: actions/checkout@v1
+      uses: actions/checkout@v4
     - name: setting up python 3.9
-      uses: actions/setup-python@v1
+      uses: actions/setup-python@v5
       with:
-        python-version: 3.9
+        python-version: '3.9'
     - name: upgrade pip
       run: python -m pip install --upgrade pip
-    - name: install package dependencies
-      run: pip install .
-    - name: install doc dependencies
+    - name: install package and doc dependencies
       run: pip install .[docs]
     - name: run doc tests
       run: cd docs; make html
-  
-  ci-test:
+
+  # tests that do not call AIR-Core: they run on every push and pull request
+  ci-offline-test:
     runs-on: ubuntu-latest
     strategy:
-      max-parallel: 1
       matrix:
-        python-version: [3.7, 3.8, 3.9]
+        python-version: ['3.9', '3.12', '3.13']
     steps:
     - name: downloading last version
-      uses: actions/checkout@v1
+      uses: actions/checkout@v4
     - name: setting up python ${{ matrix.python-version }}
-      uses: actions/setup-python@v1
+      uses: actions/setup-python@v5
       with:
         python-version: ${{ matrix.python-version }}
     - name: upgrade pip
       run: python -m pip install --upgrade pip
-    - name: install package dependencies
-      run: pip install .
-    - name: install test dependencies
+    - name: install package and test dependencies
+      run: pip install .[tests]
+    - name: run offline tests
+      working-directory: tests
+      run: python -m pytest test_credentials.py test_api_1_1.py test_automations.py test_package.py
+
+  # tests against a real organization: they need the repository secrets, so they only run on pushes
+  ci-test:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    strategy:
+      max-parallel: 1
+      matrix:
+        python-version: ['3.12']
+    steps:
+    - name: downloading last version
+      uses: actions/checkout@v4
+    - name: setting up python ${{ matrix.python-version }}
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ matrix.python-version }}
+    - name: upgrade pip
+      run: python -m pip install --upgrade pip
+    - name: install package and test dependencies
       run: pip install .[tests]
     - name: run CI tests
       env:
@@ -52,4 +72,4 @@ jobs:
         DEEPINT_ORGANIZATION: ${{ secrets.DEEPINT_ORGANIZATION }}
         TEST_EXTERNAL_SOURCE_URL: ${{ secrets.TEST_EXTERNAL_SOURCE_URL }}
       working-directory: tests
-      run: python -m pytest test.py test_credentials.py test_api_1_1.py test_automations.py
+      run: python -m pytest test.py test_credentials.py test_api_1_1.py test_automations.py test_package.py

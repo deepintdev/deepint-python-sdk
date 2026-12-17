@@ -50,13 +50,13 @@ class SourceType(enum.Enum):
 
     @classmethod
     def from_string(cls, _str: str) -> 'SourceType':
-        """Builds the :obj:`deepint.core.source.SourceType` from a :obj:`str`.
+        """Builds the :obj:`aircore.core.source.SourceType` from a :obj:`str`.
 
         Args:
             _str: name of the source type.
 
         Returns:
-            the model type converted to :obj:`deepint.core.source.SourceType`.
+            the model type converted to :obj:`aircore.core.source.SourceType`.
         """
         return cls.unknown if _str not in [e.name for e in cls] else cls[_str]
 
@@ -82,13 +82,13 @@ class DerivedSourceType(enum.Enum):
 
     @classmethod
     def from_string(cls, _str: str) -> 'SourceType':
-        """Builds the :obj:`deepint.core.source.SourceType` from a :obj:`str`.
+        """Builds the :obj:`aircore.core.source.SourceType` from a :obj:`str`.
 
         Args:
             _str: name of the source type.
 
         Returns:
-            the model type converted to :obj:`deepint.core.source.SourceType`.
+            the model type converted to :obj:`aircore.core.source.SourceType`.
         """
         return cls.unknown if _str not in [e.name for e in cls] else cls[_str]
 
@@ -114,25 +114,25 @@ class FeatureType(enum.Enum):
 
     @classmethod
     def from_string(cls, _str: str) -> 'FeatureType':
-        """Builds the :obj:`deepint.core.source.FeatureType` from a :obj:`str`.
+        """Builds the :obj:`aircore.core.source.FeatureType` from a :obj:`str`.
 
         Args:
             _str: name of the feature type.
 
         Returns:
-            the feature type converted to :obj:`deepint.core.source.FeatureType`.
+            the feature type converted to :obj:`aircore.core.source.FeatureType`.
         """
         return cls.unknown if _str not in [e.name for e in cls] else cls[_str]
 
     @classmethod
     def from_pandas_type(cls, column: pd.Series, min_text_size: int = 256) -> List['FeatureType']:
-        """Builds a :obj:`deepint.core.source.FeatureType` from a :obj:`pandas.Series`.
+        """Builds a :obj:`aircore.core.source.FeatureType` from a :obj:`pandas.Series`.
 
         Checks the type of the elements stored in the column attribute, to detect the python native type
-        or the :obj:`pandas` type, and build the corresponding :obj:`deepint.core.source.FeatureType`.
+        or the :obj:`pandas` type, and build the corresponding :obj:`aircore.core.source.FeatureType`.
 
         Args:
-            column: column of a :obj:`pd.DataFrame` to obtain the associated :obj:`deepint.core.source.FeatureType`
+            column: column of a :obj:`pd.DataFrame` to obtain the associated :obj:`aircore.core.source.FeatureType`
             min_text_size: the minimum length of an element to consider the type as text instead of nominal.
 
         Returns:
@@ -173,8 +173,8 @@ class SourceFeature:
     Attributes:
         index: Feature index, starting with 0.
         name: Feature name (max 120 characters).
-        feature_type: The type of the feature. Must be one of the values given in :obj:`deepint.core.source.FeatureType`.
-        date_format: format used to parse the date if this feature is the type :obj:`deepint.core.source.FeatureType.date`.
+        feature_type: The type of the feature. Must be one of the values given in :obj:`aircore.core.source.FeatureType`.
+        date_format: format used to parse the date if this feature is the type :obj:`aircore.core.source.FeatureType.date`.
         computed: True if the feature is computed (value based on operations over other features).
         null_count: Number of instances with value null.
         min_value: Min value.
@@ -290,7 +290,7 @@ class SourceFeature:
     @classmethod
     def from_dataframe(cls, df: pd.DataFrame, date_formats: Dict[str, str] = None, min_text_length: int = 1000) -> List[
             'SourceFeature']:
-        """Given an :obj:`pandas.DataFrame` buils the list of :obj:`deepint.core.source.SourceFeature` associated with each of its columns.
+        """Given an :obj:`pandas.DataFrame` buils the list of :obj:`aircore.core.source.SourceFeature` associated with each of its columns.
 
         The given resulting ditionary only contains fields for the name, type, indexed, date_format
         and mapped_to attributes.
@@ -424,7 +424,7 @@ class SourceInfo:
 class SourceInstances:
     """Operates over the instances of a concrete source.
 
-    Note: This class should not be instanced, and only be used within an :obj:`deepint.core.source.Source`
+    Note: This class should not be instanced, and only be used within an :obj:`aircore.core.source.Source`
 
     Attributes:
         source: the source with which to operate with its instances
@@ -584,7 +584,7 @@ class SourceInstances:
 class SourceFeatures:
     """Operates over the features of a concrete source.
 
-    Note: This class should not be instanced, and only be used within an :obj:`deepint.core.source.Source`.
+    Note: This class should not be instanced, and only be used within an :obj:`aircore.core.source.Source`.
 
     Attributes:
         source: the source with which to operate with its features.
@@ -671,7 +671,7 @@ class SourceFeatures:
             index: feature's index to search by.
             name: feature's name to search by.
             force_reload: if set to True, features are reloaded before the search with the
-                :obj:`deepint.core.source.SourceFeature.load` method.
+                :obj:`aircore.core.source.SourceFeature.load` method.
 
         Returns:
             retrieved feature if found, and in other case None.
@@ -696,7 +696,7 @@ class SourceFeatures:
 
         Args:
             force_reload: if set to True, features are reloaded before the search with the
-                :obj:`deepint.core.source.SourceFeature.load` method.
+                :obj:`aircore.core.source.SourceFeature.load` method.
 
         Returns:
             the source's features.
@@ -712,17 +712,17 @@ class SourceFeatures:
 class Source:
     """An AIR-Core source.
 
-    Note: This class should not be instanced directly, and it's recommended to use the :obj:`deepint.core.source.Source.build`
-    or :obj:`deepint.core.source.Source.from_url` methods.
+    Note: This class should not be instanced directly, and it's recommended to use the :obj:`aircore.core.source.Source.build`
+    or :obj:`aircore.core.source.Source.from_url` methods.
 
     Attributes:
         organization_id: organization where source is located.
         workspace_id: workspace where source is located.
-        info: :obj:`deepint.core.source.SourceInfo` to operate with source's information.
-        instances: :obj:`deepint.core.source.SourceInstances` to operate with source's instances.
-        features: :obj:`deepint.core.source.SourceFeatures` to operate with source's features.
+        info: :obj:`aircore.core.source.SourceInfo` to operate with source's information.
+        instances: :obj:`aircore.core.source.SourceInstances` to operate with source's instances.
+        features: :obj:`aircore.core.source.SourceFeatures` to operate with source's features.
         credentials: credentials to authenticate with AIR-Core API and be allowed to perform operations over the source. If
-                 not provided, the credentials are generated with the :obj:`deepint.auth.credentials.Credentials.build`.
+                 not provided, the credentials are generated with the :obj:`aircore.auth.credentials.Credentials.build`.
     """
 
     def __init__(self, organization_id: str, workspace_id: str, credentials: Credentials,
@@ -775,7 +775,7 @@ class Source:
             workspace_id: workspace where source is located.
             source_id: source's id.
             credentials: credentials to authenticate with AIR-Core API and be allowed to perform operations over the source. If
-                 not provided, the credentials are generated with the :obj:`deepint.auth.credentials.Credentials.build`.
+                 not provided, the credentials are generated with the :obj:`aircore.auth.credentials.Credentials.build`.
 
         Returns:
             the source build with the given parameters and credentials.
@@ -819,7 +819,7 @@ class Source:
             url: the source's API or web associated URL.
             organization_id: the id of the organziation. Must be providen if the API URL is used.
             credentials: credentials to authenticate with AIR-Core API and be allowed to perform operations over the source. If
-                 not provided, the credentials are generated with the :obj:`deepint.auth.credentials.Credentials.build`.
+                 not provided, the credentials are generated with the :obj:`aircore.auth.credentials.Credentials.build`.
 
         Returns:
             the source build with the URL and credentials.
@@ -863,8 +863,8 @@ class Source:
         """Updates a source's name and description.
 
         Args:
-            name: source's name. If not provided the source's name stored in the :obj:`deepint.core.source.Source.source_info` attribute is taken.
-            descrpition: source's description. If not provided the source's description stored in the :obj:`deepint.core.source.Source.source_info` attribute is taken.
+            name: source's name. If not provided the source's name stored in the :obj:`aircore.core.source.Source.source_info` attribute is taken.
+            descrpition: source's description. If not provided the source's description stored in the :obj:`aircore.core.source.Source.source_info` attribute is taken.
         """
 
         # check parameters
@@ -930,22 +930,22 @@ class Source:
 class RealTimeSource(Source):
     """Operates over an AIR-Core Real Time Source.
 
-    Note: This class should not be instanced directly, and it's recommended to use the :obj:`deepint.core.source.Source.build`
-    or :obj:`deepint.core.source.Source.from_url` methods.
+    Note: This class should not be instanced directly, and it's recommended to use the :obj:`aircore.core.source.Source.build`
+    or :obj:`aircore.core.source.Source.from_url` methods.
 
     Attributes:
         organization_id: organization where source is located.
         workspace_id: workspace where source is located.
-        info: :obj:`deepint.core.source.SourceInfo` to operate with source's information.
-        instances: :obj:`deepint.core.source.SourceInstances` to operate with source's instances.
-        features: :obj:`deepint.core.source.SourceFeatures` to operate with source's features.
+        info: :obj:`aircore.core.source.SourceInfo` to operate with source's information.
+        instances: :obj:`aircore.core.source.SourceInstances` to operate with source's instances.
+        features: :obj:`aircore.core.source.SourceFeatures` to operate with source's features.
         credentials: credentials to authenticate with AIR-Core API and be allowed to perform operations over the source. If
-                 not provided, the credentials are generated with the :obj:`deepint.auth.credentials.Credentials.build`.
+                 not provided, the credentials are generated with the :obj:`aircore.auth.credentials.Credentials.build`.
     """
 
     @classmethod
     def build(cls, source: Source) -> 'RealTimeSource':
-        """Builds a Real-Time source from an :obj:`deepint.core.source.Source`
+        """Builds a Real-Time source from an :obj:`aircore.core.source.Source`
 
         This allows to use the Real Time data sources extra funcionality.
 
@@ -998,7 +998,7 @@ class RealTimeSource(Source):
 class RealTimeSourceInstances(SourceInstances):
     """Operates over an AIR-Core Real Time Source's instances.
 
-    Note: This class should not be instanced, and only be used within an :obj:`deepint.core.source.Source`
+    Note: This class should not be instanced, and only be used within an :obj:`aircore.core.source.Source`
 
     Attributes:
         source: the source with which to operate with its instances
@@ -1006,7 +1006,7 @@ class RealTimeSourceInstances(SourceInstances):
 
     @classmethod
     def build(cls, source: Source) -> 'RealTimeSourceInstances':
-        """Builds a Real-Time source instances from an :obj:`deepint.core.source.SourceInstances`
+        """Builds a Real-Time source instances from an :obj:`aircore.core.source.SourceInstances`
 
         This allows to use the Real Time data source instances extra funcionality.
 
@@ -1087,22 +1087,22 @@ class ExternalSource(Source):
 
     To learn more about external sources, please check the (External Sources documentation)[https://deepintdev.github.io/deepint-documentation/EXTERNAL-SOURCES.html].
 
-    Note: This class should not be instanced directly, and it's recommended to use the :obj:`deepint.core.source.Source.build`
-    or :obj:`deepint.core.source.Source.from_url` methods.
+    Note: This class should not be instanced directly, and it's recommended to use the :obj:`aircore.core.source.Source.build`
+    or :obj:`aircore.core.source.Source.from_url` methods.
 
     Attributes:
         organization_id: organization where source is located.
         workspace_id: workspace where source is located.
-        info: :obj:`deepint.core.source.SourceInfo` to operate with source's information.
-        instances: :obj:`deepint.core.source.SourceInstances` to operate with source's instances.
-        features: :obj:`deepint.core.source.SourceFeatures` to operate with source's features.
+        info: :obj:`aircore.core.source.SourceInfo` to operate with source's information.
+        instances: :obj:`aircore.core.source.SourceInstances` to operate with source's instances.
+        features: :obj:`aircore.core.source.SourceFeatures` to operate with source's features.
         credentials: credentials to authenticate with AIR-Core API and be allowed to perform operations over the source. If
-                 not provided, the credentials are generated with the :obj:`deepint.auth.credentials.Credentials.build`.
+                 not provided, the credentials are generated with the :obj:`aircore.auth.credentials.Credentials.build`.
     """
 
     @classmethod
     def build(cls, source: Source) -> 'ExternalSource':
-        """Builds an External source from an :obj:`deepint.core.source.Source`
+        """Builds an External source from an :obj:`aircore.core.source.Source`
 
         This allows to use the External sources extra funcionality.
 
@@ -1153,7 +1153,7 @@ class ExternalSource(Source):
 class ExternalSourceInstances(SourceInstances):
     """Operates over an AIR-Core External Source's instances.
 
-    Note: This class should not be instanced, and only be used within an :obj:`deepint.core.source.Source`
+    Note: This class should not be instanced, and only be used within an :obj:`aircore.core.source.Source`
 
     Attributes:
         source: the source with which to operate with its instances
@@ -1162,7 +1162,7 @@ class ExternalSourceInstances(SourceInstances):
 
     @classmethod
     def build(cls, source: Source) -> 'ExternalSourceInstances':
-        """Builds a External source instances from an :obj:`deepint.core.source.SourceInstances`
+        """Builds a External source instances from an :obj:`aircore.core.source.SourceInstances`
 
         This allows to use the External source instances extra funcionality.
 
@@ -1185,22 +1185,22 @@ class ExternalSourceInstances(SourceInstances):
 class AutoUpdatedSource(Source):
     """Operates over an AIR-Core autoupdated source.
 
-    Note: This class should not be instanced directly, and it's recommended to use the :obj:`deepint.core.source.Source.build`
-    or :obj:`deepint.core.source.Source.from_url` methods.
+    Note: This class should not be instanced directly, and it's recommended to use the :obj:`aircore.core.source.Source.build`
+    or :obj:`aircore.core.source.Source.from_url` methods.
 
     Attributes:
         organization_id: organization where source is located.
         workspace_id: workspace where source is located.
-        info: :obj:`deepint.core.source.SourceInfo` to operate with source's information.
-        instances: :obj:`deepint.core.source.SourceInstances` to operate with source's instances.
-        features: :obj:`deepint.core.source.SourceFeatures` to operate with source's features.
+        info: :obj:`aircore.core.source.SourceInfo` to operate with source's information.
+        instances: :obj:`aircore.core.source.SourceInstances` to operate with source's instances.
+        features: :obj:`aircore.core.source.SourceFeatures` to operate with source's features.
         credentials: credentials to authenticate with AIR-Core API and be allowed to perform operations over the source. If
-                 not provided, the credentials are generated with the :obj:`deepint.auth.credentials.Credentials.build`.
+                 not provided, the credentials are generated with the :obj:`aircore.auth.credentials.Credentials.build`.
     """
 
     @classmethod
     def build(cls, source: Source) -> 'AutoUpdatedSource':
-        """Builds an External source from an :obj:`deepint.core.source.Source`
+        """Builds an External source from an :obj:`aircore.core.source.Source`
 
         This allows to use the External sources extra funcionality.
 

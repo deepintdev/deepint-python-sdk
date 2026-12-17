@@ -11,12 +11,12 @@ import hmac
 import unittest
 from unittest import mock
 
-from deepint.auth import Credentials
-from deepint.core.alert import Alert, AlertInfo, AlertWebhook
-from deepint.core.automation import Automation, AutomationInfo, AutomationKind
-from deepint.core.workspace import Workspace, WorkspaceInfo
-from deepint.error import DeepintAlertsRemovedError, DeepintBaseError, DeepintHTTPError
-from deepint.util import (CustomEndpointCall, api_path, get_api_version, handle_request, parse_url,
+from aircore.auth import Credentials
+from aircore.core.alert import Alert, AlertInfo, AlertWebhook
+from aircore.core.automation import Automation, AutomationInfo, AutomationKind
+from aircore.core.workspace import Workspace, WorkspaceInfo
+from aircore.error import DeepintAlertsRemovedError, DeepintBaseError, DeepintHTTPError
+from aircore.util import (CustomEndpointCall, api_path, get_api_version, handle_request, parse_url,
                           set_api_version)
 
 CREDENTIALS = Credentials(token='tkn', instance='app.air-core.io')
@@ -69,7 +69,7 @@ class TestApiVersion(unittest.TestCase):
         with self.assertRaises(DeepintBaseError):
             set_api_version('v3')
 
-    @mock.patch('deepint.util.request.requests.request')
+    @mock.patch('aircore.util.request.requests.request')
     def test_requests_go_to_the_configured_version(self, request):
         request.return_value = response({})
         handle_request(credentials=CREDENTIALS, method='GET', path='/api/v1/who')
@@ -78,7 +78,7 @@ class TestApiVersion(unittest.TestCase):
         handle_request(credentials=CREDENTIALS, method='GET', path='/api/v1/who')
         self.assertEqual(request.call_args.kwargs['url'], 'https://app.air-core.io/api/v1/who')
 
-    @mock.patch('deepint.util.request.requests.request')
+    @mock.patch('aircore.util.request.requests.request')
     def test_custom_endpoints_keep_their_path(self, request):
         request.return_value = response({})
         CustomEndpointCall('org1', CREDENTIALS).call('GET', '/api/v1/who', headers=None, parameters=None)
@@ -87,7 +87,7 @@ class TestApiVersion(unittest.TestCase):
 
 class TestAutomations(unittest.TestCase):
 
-    @mock.patch('deepint.util.request.requests.request')
+    @mock.patch('aircore.util.request.requests.request')
     def test_list_with_kind(self, request):
         request.return_value = response({'items': [FLOW_ITEM]})
         items = workspace().automations.list(kind='flow')
@@ -104,7 +104,7 @@ class TestAutomations(unittest.TestCase):
         with self.assertRaises(ValueError):
             workspace().automations.list(kind='alert')
 
-    @mock.patch('deepint.util.request.requests.request')
+    @mock.patch('aircore.util.request.requests.request')
     def test_fetch_all_filters_by_kind(self, request):
         request.return_value = response({'items': [FLOW_ITEM, dict(NOTICE, trigger=None, source='s1')]})
         ws = workspace()
@@ -114,7 +114,7 @@ class TestAutomations(unittest.TestCase):
         self.assertEqual(len(list(ws.automations.fetch_all())), 2)
         self.assertEqual(request.call_count, 1)
 
-    @mock.patch('deepint.util.request.requests.request')
+    @mock.patch('aircore.util.request.requests.request')
     def test_fetch_by_id_and_name(self, request):
         request.return_value = response(NOTICE)
         a = workspace().automations.fetch(automation_id='a1')
@@ -128,7 +128,7 @@ class TestAutomations(unittest.TestCase):
         request.side_effect = None
         self.assertIsNone(ws.automations.fetch(name='Other'))
 
-    @mock.patch('deepint.util.request.requests.request')
+    @mock.patch('aircore.util.request.requests.request')
     def test_create_reports_how_it_was_saved(self, request):
         request.return_value = response({'kind': 'notice', 'saved_as': {'kind': 'notice', 'reason': 'SIMPLE'},
                                          'automation': NOTICE, 'webhook_secret': 'whsec', 'warnings': ['LIST_EMPTY']})
@@ -146,7 +146,7 @@ class TestAutomations(unittest.TestCase):
         self.assertEqual(a.webhook_secret, 'whsec')
         self.assertEqual(a.warnings, ['LIST_EMPTY'])
 
-    @mock.patch('deepint.util.request.requests.request')
+    @mock.patch('aircore.util.request.requests.request')
     def test_update_sends_only_what_changes(self, request):
         saved = {'kind': 'flow', 'saved_as': {'kind': 'flow', 'reason': 'EDITING'},
                  'automation': dict(FLOW_ITEM, name='Nightly')}
@@ -164,7 +164,7 @@ class TestAutomations(unittest.TestCase):
         with self.assertRaises(TypeError):
             workspace().automations.update('f1', color='#fff')
 
-    @mock.patch('deepint.util.request.requests.request')
+    @mock.patch('aircore.util.request.requests.request')
     def test_editing_never_changes_the_kind(self, request):
         request.return_value = response({'code': 'NOT_A_NOTICE', 'message': 'This automation is a simple notice'}, 409)
         a = Automation('org1', 'ws1', CREDENTIALS, AutomationInfo('a1', AutomationKind.notice))
@@ -176,7 +176,7 @@ class TestAutomations(unittest.TestCase):
             a.update(condition={'kind': 'all'})
         self.assertEqual(ctx.exception.code, 'NOTICE_FIXED')
 
-    @mock.patch('deepint.util.request.requests.request')
+    @mock.patch('aircore.util.request.requests.request')
     def test_delete_history_and_test(self, request):
         ws = workspace()
         request.return_value = response({'result': 'success', 'kind': 'notice', 'id': 'a1'})
@@ -196,7 +196,7 @@ class TestAutomations(unittest.TestCase):
         self.assertEqual(request.call_args.kwargs['method'], 'POST')
         self.assertTrue(request.call_args.kwargs['url'].endswith('/automations/a1/test'))
 
-    @mock.patch('deepint.util.request.requests.request')
+    @mock.patch('aircore.util.request.requests.request')
     def test_from_url(self, request):
         request.return_value = response(NOTICE)
         a = Automation.from_url('https://app.air-core.io/api/v2/workspace/ws1/automations/a1', organization_id='org1',
@@ -220,7 +220,7 @@ class TestAlertsRemoved(unittest.TestCase):
                          color='#000', alert_type=None, source_id='s', condition={}, time_stall=None)
         return Alert('org1', 'ws1', CREDENTIALS, info)
 
-    @mock.patch('deepint.util.request.requests.request')
+    @mock.patch('aircore.util.request.requests.request')
     def test_alert_methods_raise_without_calling_the_api(self, request):
         a = self.alert()
         ws = workspace()
@@ -255,7 +255,7 @@ class TestAlertsRemoved(unittest.TestCase):
             self.assertIsInstance(e, DeepintBaseError)
         request.assert_not_called()
 
-    @mock.patch('deepint.util.request.requests.request')
+    @mock.patch('aircore.util.request.requests.request')
     def test_410_of_the_api(self, request):
         request.return_value = response({'code': 'ALERTS_REMOVED', 'message': 'The alerts were removed from API v1.',
                                          'docs': 'https://app.air-core.io/docs/api#tag-automations',
@@ -273,7 +273,7 @@ class TestAlertsRemoved(unittest.TestCase):
         header = 'sha256=' + hmac.new(b'secret', body, hashlib.sha256).hexdigest()
         self.assertTrue(AlertWebhook.verify_signature('secret', body, header))
 
-    @mock.patch('deepint.util.request.requests.request')
+    @mock.patch('aircore.util.request.requests.request')
     def test_workspace_build_loads_automations_not_alerts(self, request):
         def answer(method, url, **kwargs):
             if url.endswith('/workspace/ws1'):

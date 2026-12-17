@@ -1,62 +1,83 @@
-
 # AIR-Core SDK for Python
 
 <p align="center">
  <img src="https://air-core.io/sites/default/files/logo2.svg" align="center" width=300 height=300>
 </p>
 
-[![codecov](https://codecov.io/gh/deepintdev/deepint-python-sdk/branch/master/graph/badge.svg?token=QNAP7Y8CT1)](https://codecov.io/gh/deepintdev/deepint-python-sdk)
-[![Python Version](https://img.shields.io/pypi/pyversions/deepint.svg)](https://pypi.org/project/deepint/)
-[![PyPI Version](https://img.shields.io/pypi/v/deepint.svg)](https://pypi.org/project/deepint/)
-[![Package Status](https://img.shields.io/pypi/status/deepint.svg)](https://pypi.org/project/deepint/)
+[![Python Version](https://img.shields.io/pypi/pyversions/aircore-sdk.svg)](https://pypi.org/project/aircore-sdk/)
+[![PyPI Version](https://img.shields.io/pypi/v/aircore-sdk.svg)](https://pypi.org/project/aircore-sdk/)
 [![Build Status](https://github.com/deepintdev/deepint-python-sdk/workflows/CI/badge.svg)](https://github.com/deepintdev/deepint-python-sdk/actions?query=workflow%3Aci)
 [![Documentation Status](https://readthedocs.org/projects/deepint-python-sdk/badge/?version=latest)](https://deepint-python-sdk.readthedocs.io)
 
+*[Leer en español](https://github.com/deepintdev/deepint-python-sdk/blob/master/README.es.md)*
 
-##### AIR-Core SDK
-deepint is a python package to work with <a href="https://air-core.io/" target="_blank" >AIR-Core</a> (formerly Deep Intelligence) in a more easy and intuitive way, allowing the programmer to develop in a fast way the data, analisys and visualization flows.
-The package consists in a wrapper arround <a href="https://app.air-core.io/docs/api" target="_blank" >AIR-Core API</a> (v2), with some extra facilities.
+`aircore` is the Python SDK of [AIR-Core](https://app.air-core.io). It wraps the [AIR-Core API](https://app.air-core.io/docs/api) (v2) with objects for organizations, workspaces, sources, models, visualizations, dashboards, automations and tasks, and works with `pandas` DataFrames.
 
-##### AIR-Core
-AIR-Core has been designed to help you select optimal AI & Machine Learning algorithms for the analysis of your business’ datasets. This platform can be customized to read any type of data from webs, files, databases, sensors…, it can also stream data in real time if needed, it’s all very simple!
-
-A highly attractive, user-friendly and intuitive visualization environment will guide you in the creation and configuration of algorithms that will analyze your data optimally. The platform makes it possible to create dashboards for better visualization experience, moreover, they can be easily integrated into any other online application. Improve your business decision-making without any expert IT knowledge!
-
-AIR-Core is a platform for Fintech, IoT, Smart Cities, Smart Grids, Biomedical analysis, Logistics, Industry 4.0, etc. Some of our customers have already increased their business’ profits by 50%!
-
-Our extensive team of data analysis experts will be at your complete disposal for any information, guidance and support you may need.
-
-Visit the AIR-Core <a href="https://air-core.io/" target="_blank" >website</a>.
+AIR-Core helps you choose the right AI and machine learning algorithms for your data. It reads data from files, web services, databases and sensors, also in real time, and lets you build dashboards that you can embed in other applications. It is used in fintech, IoT, smart cities, smart grids, biomedicine, logistics and Industry 4.0, among others. Visit the AIR-Core [website](https://air-core.io/).
 
 ## Installation
 
-- **install**: `python3 -m pip install deepint`
-- **run tests**: install test dependencies with `python3 -m pip install deepint[tests]`, then define the enviroment variables `DEEPINT_TOKEN` and `DEEPINT_ORGANIZATION`. Finally, go to the tests foleder and run `pytest -vv test.py`. The tests in `test_credentials.py`, `test_api_1_1.py` and `test_automations.py` run offline and do not need these variables.
-- **generate doc**: install documentation dependencies with `python3 -m pip install -e deepint[docs]`, then go to the docs foleder and run `make html`
+```bash
+python3 -m pip install aircore-sdk
+```
+
+The distribution is called `aircore-sdk` and the package you import is `aircore`. It needs Python 3.8 or later.
+
+## Quickstart
+
+Create a token in AIR-Core under *Account → API and AI applications → New token* (it is only shown once), then:
+
+```python
+import pandas as pd
+from aircore import Credentials, Organization
+
+credentials = Credentials.build(token='your token')  # or set AIRCORE_TOKEN
+org = Organization.build(organization_id='your organization id', credentials=credentials)
+
+ws = org.workspaces.create(name='sales', description='Sales of 2026')
+source = ws.sources.create_and_initialize(name='orders', description='Orders',
+                                          data=pd.DataFrame({'units': [3, 5, 2], 'price': [9.5, 7.0, 12.0]}))
+print(source.instances.fetch())
+```
+
+## Migrating from the previous package name
+
+Up to version 2.0 this SDK was installed and imported as `deepint`. From 2.1 on it is `aircore-sdk` / `import aircore`, with the same classes, functions and behaviour:
+
+1. Install the new distribution: `python3 -m pip install aircore-sdk` (in requirements files, replace the old name with `aircore-sdk`). If the old distribution is installed, uninstall it first (`python3 -m pip uninstall deepint`), or upgrade it instead (`python3 -m pip install -U deepint`), which now installs `aircore-sdk`.
+2. Change `import deepint` / `from deepint import ...` to `import aircore` / `from aircore import ...`.
+
+Nothing breaks in the meantime: `import deepint` keeps working as an alias of `aircore` that returns the very same objects (`deepint.Organization is aircore.Organization`) and emits a `DeprecationWarning`. The environment variables `DEEPINT_TOKEN` and `DEEPINT_INSTANCE`, the `~/.deepint.ini` file and the `Deepint*Error` exception classes keep their names.
+
+## Development
+
+- **run tests**: install the test dependencies with `python3 -m pip install -e ".[tests]"`. The tests in `test_credentials.py`, `test_api_1_1.py`, `test_automations.py` and `test_package.py` run offline: go to the `tests` folder and run `python3 -m pytest test_credentials.py test_api_1_1.py test_automations.py test_package.py`. The tests in `test.py` call a real organization and need the environment variables `AIRCORE_TOKEN` (or `DEEPINT_TOKEN`) and `DEEPINT_ORGANIZATION`.
+- **generate doc**: install the documentation dependencies with `python3 -m pip install -e ".[docs]"`, then go to the `docs` folder and run `make html`.
+- **build the distributions**: `python3 -m pip install build twine`, then `python3 -m build` for `aircore-sdk` and `python3 -m build compat/deepint --outdir dist` for the compatibility distribution under the previous name.
 
 ## Documentation
-Visit the documentation page at <a href="https://pypi.org/project/deepint/" target="_blanck">Pypi</a> or <a href="https://deepint-python-sdk.readthedocs.io/en/latest/index.html" target="_blanck">readthedocs</a> 
+Visit the documentation at <a href="https://deepint-python-sdk.readthedocs.io/en/latest/index.html" target="_blank">Read the Docs</a>.
 
 ## Setup credentials
 Credentials can be set up with one of the following methods (the token and instance is loaded in the priority defined in the order of the following items):
  - instance credentials object with the token and instance optional parameters `c = Credentials(token='a token', instance='app.air-core.io')`
  - create a environment variable called `AIRCORE_TOKEN` with the token value and another one called `AIRCORE_INSTANCE`. The previous names `DEEPINT_TOKEN` and `DEEPINT_INSTANCE` are still supported; when both are set, the `AIRCORE_*` variables take precedence.
- - create a .ini file in your home directory called `.deepint` coninting in the `DEFAULT` section the key `token` and the key `instance` like in following example
+ - create a .ini file in your home directory called `.deepint.ini` containing in the `DEFAULT` section the key `token` and the key `instance` like in following example
      ```
      [DEFAULT]
         token=a token
         instance=host to connect with (if not providen app.air-core.io will be taken by default)
      ```
-Note: If instance is not provided, the default value will be the SaaS instance `app.air-core.io`. Since version 1.5.0 this default changed from `app.deepint.net`; if you need to keep using that host, set it explicitly with the `instance` parameter, the `AIRCORE_INSTANCE`/`DEEPINT_INSTANCE` environment variable or the `.deepint.ini` file.
+Note: If instance is not provided, the default value will be the SaaS instance `app.air-core.io`.
 
-To learn more about credentials setup, please visit the <a href="https://deepint-python-sdk.readthedocs.io/en/latest/_info/authentication.html" target="_blank" >official documentation<a>.
+To learn more about credentials setup, please visit the <a href="https://deepint-python-sdk.readthedocs.io/en/latest/_info/authentication.html" target="_blank" >official documentation</a>.
 
 ## Usage of main components
 
 ##### Load organization and access information and components
 
 ```python3
-from deepint import Organization
+from aircore import Organization
 
 org = Organization.build(organization_id="3a874c05-26d1-4b8c-894d-caf90e40078b")
 
@@ -89,7 +110,7 @@ print(ws.info.to_dict())
 ##### Create workspace, source, automation and model
 
 ```python3
-from deepint import Organization, ModelType, ModelMethod
+from aircore import Organization, ModelType, ModelMethod
 
 org = Organization.build(organization_id="3a874c05-26d1-4b8c-894d-caf90e40078b")
 workspace = org.workspaces.create(name='example', description='example')
@@ -103,7 +124,7 @@ task = workspace.tasks.fetch_all(force_reload=True)[0]
 ##### Load elements with builder
 
 ```python3
-from deepint import Organization, Workspace, Model, Automation, Task, Source
+from aircore import Organization, Workspace, Model, Automation, Task, Source
 
 t_id = 'f88cd9ac-8bc7-49db-ab49-b53512b6adc9'
 a_id = 'ce92588d-700a-42d6-92f9-76863b648359'
@@ -122,7 +143,7 @@ src = Source.build(source_id=src_id, workspace_id=ws_id, organization_id=org_id,
 ##### Load elements with URL
 
 ```python3
-from deepint import Organization, Workspace, Model, Automation, Task, Source
+from aircore import Organization, Workspace, Model, Automation, Task, Source
 
 
 t_id = 'f88cd9ac-8bc7-49db-ab49-b53512b6adc9'
@@ -147,7 +168,7 @@ src = Source.from_url(url=f'https://app.air-core.io/api/v1/workspace/{ws_id}/sou
 
 ```python3
 import pandas as pd
-from deepint import Organization, Source
+from aircore import Organization, Source
 
 org = Organization.build(organization_id="3a874c05-26d1-4b8c-894d-caf90e40078b")
 ws = org.workspaces.fetch(name='example')
@@ -163,7 +184,7 @@ source = ws.sources.create_and_initialize(name='exampe', description='exampe', d
 ##### Use workspaces
 
 ```python3
-from deepint import Organization, Credentials
+from aircore import Organization, Credentials
 
 # load organization
 credentials = Credentials.build(token='<your-token>')
@@ -196,7 +217,7 @@ ws.delete()
 
 ```python3
 import pandas as pd
-from deepint import Organization
+from aircore import Organization
 
 org = Organization.build(organization_id="3a874c05-26d1-4b8c-894d-caf90e40078b")
 ws = org.workspaces.fetch(workspace_id='example')
@@ -268,7 +289,7 @@ configuration = auto_updated_source.fetch_actualization_config()
 
 ```python3
 import pandas as pd
-from deepint import Organization
+from aircore import Organization
 
 org = Organization.build(organization_id="3a874c05-26d1-4b8c-894d-caf90e40078b")
 ws = org.workspaces.fetch(workspace_id='example')
@@ -309,7 +330,7 @@ rt_source.instances.clear_queued_instances(from_time=from_time, to_time=to_time)
 
 ```python3
 import pandas as pd
-from deepint import Organization
+from aircore import Organization
 
 org = Organization.build(organization_id="3a874c05-26d1-4b8c-894d-caf90e40078b")
 ws = org.workspaces.fetch(workspace_id='example')
@@ -342,7 +363,7 @@ connection_url = external_source.fetch_connection()
 
 ```python3
 import pandas as pd
-from deepint import Organization, Model, Task
+from aircore import Organization, Model, Task
 
 org = Organization.build(organization_id="3a874c05-26d1-4b8c-894d-caf90e40078b")
 ws = org.workspaces.fetch(name='example')
@@ -380,8 +401,8 @@ model.delete()
 
 ```python3
 import pandas as pd
-from deepint import Organization, Model, Task, TaskStatus
-from deepint DeepintTaskError
+from aircore import Organization, Model, Task, TaskStatus
+from aircore import DeepintTaskError
 
 org = Organization.build(organization_id="3a874c05-26d1-4b8c-894d-caf90e40078b")
 ws = org.workspaces.fetch(name='example')
@@ -412,7 +433,7 @@ if t.is_errored():
 
 ```python3
 import pandas as pd
-from deepint import Organization, Visualization, Source
+from aircore import Organization, Visualization, Source
 
 # load organization and create workspace
 org = Organization.build(organization_id='a1faa528-1d42-4cf0-ae04-e122d0ddf9aa')
@@ -441,7 +462,7 @@ vis.delete()
 ##### Use dashboards
 
 ```python3
-from deepint import Credentials, Organization, Dashboard
+from aircore import Credentials, Organization, Dashboard
 
 # load organization and create workspace
 org = Organization.build(organization_id='e612d27d-9c81-479f-a35f-85cac80c0718')
@@ -466,7 +487,7 @@ dash.delete()
 ##### Use emails
 
 ```python3
-from deepint import Organization
+from aircore import Organization
 
 # load organization and create workspace
 org = Organization.build(organization_id='e612d27d-9c81-479f-a35f-85cac80c0718')
@@ -488,7 +509,7 @@ workspace.emails.delete(email=TEST_EMAIL)
 #### Explainability, model cards and AI activity (AIR-Core 1.1)
 
 ```python3
-from deepint import Organization
+from aircore import Organization
 
 org = Organization.build(organization_id='e612d27d-9c81-479f-a35f-85cac80c0718')
 ws = org.workspaces.fetch(name='example')
@@ -510,7 +531,7 @@ activity = org.ai_activity(channel='mcp', limit=20)
 The alerts are now **automations** (AIR-Core API v2): the simple notices and the flows of a workspace. AIR-Core saves a new automation as a simple notice when it is exactly one (a `stall` trigger, or new rows that meet rules with eq, gt, gte, lt, lte, null, cn, sw or ew, emailed to the whole notice list, with at most one webhook) and as a flow otherwise (a schedule, a model, rows written, other recipients...). `saved_as` says which and why. Editing never changes the kind: a change that would turn a notice into a flow raises `DeepintHTTPError` with code `NOT_A_NOTICE` (create a new automation instead), and the notices of a metric, of the quality of a source or of the monitoring of a model only change their name and description (`NOTICE_FIXED`).
 
 ```python3
-from deepint import Organization, Automation
+from aircore import Organization, Automation
 
 org = Organization.build(organization_id='e612d27d-9c81-479f-a35f-85cac80c0718')
 ws = org.workspaces.fetch(name='example')
@@ -574,7 +595,7 @@ Every former alert method raises `DeepintAlertsRemovedError` (a `DeepintHTTPErro
 The SDK calls AIR-Core API v2 (`/api/v2/...`), which serves every operation of API v1 except the alerts. API v1 is deprecated and keeps working: to keep calling it, use `set_api_version('v1')` or the `AIRCORE_API_VERSION=v1` environment variable (the automations always use v2). Paths given to `org.endpoint.call(...)` are sent as written.
 
 ```python3
-from deepint import set_api_version, get_api_version
+from aircore import set_api_version, get_api_version
 
 print(get_api_version())  # 'v2'
 set_api_version('v1')     # only to keep calling the deprecated API v1
@@ -583,7 +604,7 @@ set_api_version('v1')     # only to keep calling the deprecated API v1
 #### Use custom endpoint
 
 ```python3
-from deepint import Organization
+from aircore import Organization
 
 # load organization and create workspace
 org = Organization.build(organization_id='e612d27d-9c81-479f-a35f-85cac80c0718')

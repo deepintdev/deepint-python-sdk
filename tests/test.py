@@ -12,7 +12,7 @@ from time import sleep
 
 import pandas as pd
 import pytest
-from deepint import *
+from aircore import *
 
 # create test credentials
 

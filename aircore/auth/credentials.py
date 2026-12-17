@@ -30,9 +30,9 @@ def _first_env(names):
 class Credentials:
     """Loads credentials (token), and manages it during runtime.
 
-    This class must not be instantiated directly, but the :obj:`deepint_sdk.auth.Credentials.build`
+    This class must not be instantiated directly, but the :obj:`aircore.auth.Credentials.build`
     method must be used. Due to this fact, for details on how to provide the access token, see the
-    :obj:`deepint_sdk.auth.Credentials.build` method.
+    :obj:`aircore.auth.Credentials.build` method.
 
     Attributes:
         token: Token to access the AIR-Core API that must be used to authenticate each transaction.
@@ -52,7 +52,7 @@ class Credentials:
 
     @classmethod
     def build(cls, token: str = None, instance: str = None) -> 'Credentials':
-        """Instances a :obj:`deepint_sdk.auth.Credentials` with one of the provided methods.
+        """Instances a :obj:`aircore.auth.Credentials` with one of the provided methods.
 
         The priority of credentials loading is the following:
             - if the credentials are provided as a parameter, this one is used.
@@ -60,7 +60,7 @@ class Credentials:
               (the legacy ```DEEPINT_TOKEN``` and ```DEEPINT_INSTANCE``` variables are still supported and used when the ```AIRCORE_*``` ones are not set).
             - then the credentials are tried to be extracted from the file ```~/.deepint.ini``` located in the user's directory.
 
-        If the token is not provided in any of these ways, an :obj:`deepint_sdk.error.DeepintCredentialsError` will be thrown.
+        If the token is not provided in any of these ways, an :obj:`aircore.error.DeepintCredentialsError` will be thrown.
 
         Example:
             [DEFAULT]
@@ -149,10 +149,10 @@ class Credentials:
     def update_credentials(self, token: str, instance: str) -> None:
         """Updates the token value.
 
-        Alternative of updating directly the token value accessing the attribute :obj:`deepint_sdk.auth.Credentials.token`.
+        Alternative of updating directly the token value accessing the attribute :obj:`aircore.auth.Credentials.token`.
 
         Args:
-            token: token to replace current token stored in :obj:`deepint_sdk.auth.Credentials.token`.
+            token: token to replace current token stored in :obj:`aircore.auth.Credentials.token`.
             instance : Host to connect with. By default is the hostname of the SaaS instance, however if you are working with an on-premise instance, this must be specified.
         """
 

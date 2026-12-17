@@ -1,26 +1,26 @@
 Model
 =====
 
-.. autoclass:: deepint.core.Model
+.. autoclass:: aircore.core.Model
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.core.ModelType
+.. autoclass:: aircore.core.ModelType
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.core.ModelMethod
+.. autoclass:: aircore.core.ModelMethod
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.core.model.ModelFeature
+.. autoclass:: aircore.core.model.ModelFeature
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.core.model.ModelInfo
+.. autoclass:: aircore.core.model.ModelInfo
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.core.model.ModelPredictions
+.. autoclass:: aircore.core.model.ModelPredictions
    :exclude-members:
    :members:

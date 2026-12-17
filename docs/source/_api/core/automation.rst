@@ -1,17 +1,17 @@
 Automation
 ==========
 
-.. automodule:: deepint.core.automation
+.. automodule:: aircore.core.automation
    :no-members:
 
-.. autoclass:: deepint.core.Automation
+.. autoclass:: aircore.core.Automation
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.core.AutomationKind
+.. autoclass:: aircore.core.AutomationKind
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.core.automation.AutomationInfo
+.. autoclass:: aircore.core.automation.AutomationInfo
    :exclude-members:
    :members:

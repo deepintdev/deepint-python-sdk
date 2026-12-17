@@ -1,11 +1,11 @@
-deepint.util
+aircore.util
 ===============
 
-.. automodule:: deepint.util
+.. automodule:: aircore.util
    :special-members:
    :exclude-members:
    :members:
 
-.. autoclass:: deepint.util.CustomEndpointCall
+.. autoclass:: aircore.util.CustomEndpointCall
    :exclude-members:
    :members:
